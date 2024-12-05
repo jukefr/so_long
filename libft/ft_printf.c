@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 20:31:51 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 22:23:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	ft_printf_handle(va_list args, char next_char, int *counter)
 	else if (next_char == 'd' || next_char == 'i')
 		ft_printf_print_integer(va_arg(args, int), counter);
 	else if (next_char == 'u')
-		ft_printf_pint_unsigned_integer(va_arg(args, unsigned int), counter);
+		ft_printf_print_unsigned_integer(va_arg(args, unsigned int), counter);
 	else if (next_char == 'x')
 		ft_printf_print_hexadecimal(va_arg(args, unsigned int), counter, 0);
 	else if (next_char == 'X')

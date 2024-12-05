@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf_integer.c                                :+:      :+:    :+:   */
+/*   ft_printf_unsigned_integer.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 20:00:30 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 22:24:07 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	ft_itoa_r(unsigned int n, char *r)
 	return ;
 }
 
-void	ft_printf_pint_unsigned_integer(unsigned int n, int *counter)
+void	ft_printf_print_unsigned_integer(unsigned int n, int *counter)
 {
 	char	r[11];
 	int		index;

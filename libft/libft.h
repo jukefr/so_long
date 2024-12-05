@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 15:11:51 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 20:34:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 22:23:27 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
 int					ft_printf(const char *msg, ...);
 void				ft_printf_print_integer(int n, int *counter);
-void				ft_printf_pint_unsigned_integer(unsigned int n,
+void				ft_printf_print_unsigned_integer(unsigned int n,
 						int *counter);
 void				ft_printf_print_hexadecimal(unsigned int i, int *counter,
 						int is_upper);
