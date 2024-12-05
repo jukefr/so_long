@@ -6,24 +6,15 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/21 18:12:06 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 20:31:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <limits.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <unistd.h>
-
-void		ft_printf_print_pointer(uintptr_t ptr, int *counter);
-void		ft_printf_print_hexadecimal(unsigned int i, int *counter,
-				int is_upper);
-void		ft_printf_pint_unsigned_integer(unsigned int n, int *counter);
-void		ft_printf_print_integer(int n, int *counter);
-static void	ft_printf_print_char(char c, int *counter);
-static void	ft_printf_print_str(char *str, int *counter);
-static void	ft_printf_handle(va_list args, char next_char, int *counter);
-int			ft_printf(const char *msg, ...);
 
 static void	ft_printf_print_char(char c, int *counter)
 {

@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 20:22:27 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 20:29:36 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,12 +33,6 @@ MLX_SOURCES			:= mlx_init.c mlx_new_window.c mlx_pixel_put.c mlx_loop.c \
 MLX_SOURCES 		:= $(addprefix minilibx/,$(MLX_SOURCES))
 MLX_OBJECTS 		:= $(MLX_SOURCES:.c=.o)
 
-FT_PRINTF_NAME 		:= ft_printf/libftprintf.a
-FT_PRINTF_SOURCES 	:= ft_printf.c ft_printf_integer.c \
-	ft_printf_unsigned_integer.c ft_printf_hexadecimal.c
-FT_PRINTF_SOURCES 	:= $(addprefix ft_printf/,$(FT_PRINTF_SOURCES))
-FT_PRINTF_OBJECTS 	:= $(FT_PRINTF_SOURCES:.c=.o)
-
 LIBFT_NAME 			:= libft/libft.a
 LIBFT_SOURCES 		:= ft_isalpha.c ft_isdigit.c ft_isalnum.c \
 	ft_isascii.c ft_isprint.c ft_strlen.c ft_memset.c \
@@ -51,7 +45,9 @@ LIBFT_SOURCES 		:= ft_isalpha.c ft_isdigit.c ft_isalnum.c \
 	ft_putstr_fd.c ft_putendl_fd.c ft_putnbr_fd.c ft_lstnew_bonus.c \
 	ft_lstadd_front_bonus.c ft_lstsize_bonus.c ft_lstlast_bonus.c \
 	ft_lstadd_back_bonus.c ft_lstdelone_bonus.c ft_lstclear_bonus.c \
-	ft_lstiter_bonus.c ft_lstmap_bonus.c
+	ft_lstiter_bonus.c ft_lstmap_bonus.c \
+	ft_printf.c ft_printf_hexadecimal.c	ft_printf_integer.c \
+	ft_printf_unsigned_integer.c
 LIBFT_SOURCES 		:= $(addprefix libft/,$(LIBFT_SOURCES))
 LIBFT_OBJECTS 		:= $(LIBFT_SOURCES:.c=.o)
 
@@ -70,23 +66,18 @@ $(LIBFT_NAME): $(LIBFT_OBJECTS)
 libft/%.o: libft/%.c libft/libft.h
 	cc $(FLAGS) -c $< -o $@
 
-$(FT_PRINTF_NAME): $(FT_PRINTF_OBJECTS)
-	ar -rcs $@ $^ 
 
-ft_printf/%.o: ft_printf/%.c ft_printf/libftprintf.h
-	cc $(FLAGS) -c $< -o $@
-
-$(NAME): $(OBJECTS) $(MLX_NAME) $(FT_PRINTF_NAME) $(LIBFT_NAME)
+$(NAME): $(OBJECTS) $(MLX_NAME) $(LIBFT_NAME)
 	cc $(FLAGS) $^ $(LIBS) -o $(NAME)
 
 %.o: %.c main.h
 	cc $(FLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJECTS) $(MLX_OBJECTS) $(FT_PRINTF_OBJECTS) $(LIBFT_OBJECTS)
+	rm -f $(OBJECTS) $(MLX_OBJECTS) $(LIBFT_OBJECTS)
 
 fclean: clean
-	rm -f $(NAME) $(MLX_NAME) $(FT_PRINTF_NAME) $(LIBFT_NAME)
+	rm -f $(NAME) $(MLX_NAME) $(LIBFT_NAME)
 
 re: fclean all
 

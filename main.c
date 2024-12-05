@@ -6,21 +6,27 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 20:19:07 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 20:30:26 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf/libftprintf.h"
 #include "libft/libft.h"
 #include "minilibx/mlx.h"
 #include <fcntl.h>
 #include <stdlib.h>
+
+int	**parse_map_file(int fd)
+{
+	(void)fd;
+	return (NULL);
+}
 
 int	main(int argc, char *argv[])
 {
 	void	*mlx;
 	int		map_fd;
 	char	*end_arg;
+	int		**map;
 
 	mlx = mlx_init();
 	mlx_new_window(mlx, 150, 150, "test");
@@ -42,6 +48,8 @@ int	main(int argc, char *argv[])
 		ft_printf("Error\ncannot read map file\n");
 		exit(EXIT_FAILURE);
 	}
+	map = parse_map_file(map_fd);
+	(void)map;
 	while (1)
 	{
 	}
