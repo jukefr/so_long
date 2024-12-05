@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 19:43:32 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 19:50:45 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,15 +32,14 @@ MLX_SOURCES	:= mlx_init.c mlx_new_window.c mlx_pixel_put.c mlx_loop.c \
 	mlx_destroy_display.c
 MLX_SOURCES := $(addprefix minilibx/,$(MLX_SOURCES))
 MLX_OBJECTS := $(MLX_SOURCES:.c=.o)
-MLX_OBJECTS := $(addprefix minilibx/,$(MLX_OBJECTS))
 
 all: $(NAME)
 
 $(MLX_NAME): $(MLX_OBJECTS)
-	ar -rcs $^ 
+	ar -rcs $@ $^ 
 
 minilibx/%.o: minilibx/%.c minilibx/mlx.h
-	cc $(FLAGS) -c $< -o $@
+	cc -I/usr/include -c $< -o $@
 
 $(NAME): $(OBJECTS) $(MLX_NAME)
 	cc $(FLAGS) $^ $(LIBS) -o $(NAME)
