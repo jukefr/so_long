@@ -6,14 +6,14 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 20:02:45 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 20:04:33 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME 				:= so_long
 
 FLAGS 				:= -Wall -Wextra -Werror
-LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext 
+LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext -lm
 
 SOURCES 			:= main.c
 OBJECTS 			:= $(SOURCES:.c=.o)
