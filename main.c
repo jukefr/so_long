@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 20:30:26 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 21:08:27 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,27 @@
 #include <fcntl.h>
 #include <stdlib.h>
 
-int	**parse_map_file(int fd)
+t_list	**parse_map_file(int fd, t_list **lst)
 {
-	(void)fd;
-	return (NULL);
+	char	*line;
+	t_list	*new;
+
+	line = get_next_line(fd);
+	while (line)
+	{
+		ft_printf("%s", line);
+		if (!line)
+			return (lst);
+		new = ft_lstnew(line);
+		if (!new)
+		{
+			ft_lstclear(lst, free);
+			return (NULL);
+		}
+		ft_lstadd_back(lst, new);
+		line = get_next_line(fd);
+	}
+	return (lst);
 }
 
 int	main(int argc, char *argv[])
@@ -26,7 +43,7 @@ int	main(int argc, char *argv[])
 	void	*mlx;
 	int		map_fd;
 	char	*end_arg;
-	int		**map;
+	t_list	*map_lst;
 
 	mlx = mlx_init();
 	mlx_new_window(mlx, 150, 150, "test");
@@ -48,10 +65,12 @@ int	main(int argc, char *argv[])
 		ft_printf("Error\ncannot read map file\n");
 		exit(EXIT_FAILURE);
 	}
-	map = parse_map_file(map_fd);
-	(void)map;
-	while (1)
+	map_lst = NULL;
+	if (!parse_map_file(map_fd, &map_lst))
 	{
+		ft_printf("Error\nfailed to parse map file to list\n");
+		exit(EXIT_FAILURE);
 	}
+	mlx_loop(mlx);
 	return (EXIT_SUCCESS);
 }

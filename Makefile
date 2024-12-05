@@ -6,13 +6,13 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 20:29:36 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 21:03:09 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME 				:= so_long
 
-FLAGS 				:= -Wall -Wextra -Werror
+FLAGS 				:= -Wall -Wextra -Werror -g3
 LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext -lm
 
 SOURCES 			:= main.c
@@ -47,7 +47,7 @@ LIBFT_SOURCES 		:= ft_isalpha.c ft_isdigit.c ft_isalnum.c \
 	ft_lstadd_back_bonus.c ft_lstdelone_bonus.c ft_lstclear_bonus.c \
 	ft_lstiter_bonus.c ft_lstmap_bonus.c \
 	ft_printf.c ft_printf_hexadecimal.c	ft_printf_integer.c \
-	ft_printf_unsigned_integer.c
+	ft_printf_unsigned_integer.c get_next_line.c 
 LIBFT_SOURCES 		:= $(addprefix libft/,$(LIBFT_SOURCES))
 LIBFT_OBJECTS 		:= $(LIBFT_SOURCES:.c=.o)
 
