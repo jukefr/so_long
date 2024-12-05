@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 21:08:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 21:09:53 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "minilibx/mlx.h"
 #include <fcntl.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 t_list	**parse_map_file(int fd, t_list **lst)
 {
@@ -35,6 +36,7 @@ t_list	**parse_map_file(int fd, t_list **lst)
 		ft_lstadd_back(lst, new);
 		line = get_next_line(fd);
 	}
+	close(fd);
 	return (lst);
 }
 
