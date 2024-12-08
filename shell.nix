@@ -15,6 +15,6 @@ pkgs.mkShell {
     xorg.libXdmcp
   ];
   shellHook = ''
-    export NIX_LDFLAGS="$NIX_LDFLAGS -L${pkgs.xorg.libX11.dev}/include -L${pkgs.xorg.libXext.dev}/include"
+    # export NIX_LDFLAGS="$NIX_LDFLAGS -L${pkgs.xorg.libX11.dev}/include -L${pkgs.xorg.libXext.dev}/include"
   '';
 }
