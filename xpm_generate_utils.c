@@ -1,19 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.h                                             :+:      :+:    :+:   */
+/*   xpm_generate_utils.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 20:48:18 by kjullien         ###   ########.fr       */
+/*   Created: 2024/12/10 22:53:05 by kjullien          #+#    #+#             */
+/*   Updated: 2024/12/10 22:59:27 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MAIN_H
-# define MAIN_H
+#include "libft/libft.h"
+#include "so_long.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <unistd.h>
 
-# define WINDOW_HEIGHT 720
-# define WINDOW_WIDTH 1280
+void	xpm_write_check(int fd, char *str, int shouldFree)
+{
+	size_t len;
+	int write_ret;
 
-#endif
+	len = ft_strlen(str);
+	write_ret = write(fd, str, len);
+	if (shouldFree)
+		free(str);
+	if (write_ret == -1)
+		handle_error("Failed to write .xpm file...");
+}

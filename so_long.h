@@ -1,0 +1,38 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   so_long.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
+/*   Updated: 2024/12/10 23:01:36 by kjullien         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef SO_LONG_H
+# define SO_LONG_H
+
+# define WINDOW_HEIGHT 720
+# define WINDOW_WIDTH 1280
+
+// xpm_generate.c
+void	xpm_generate(int cols, int lines, char *color, char *name);
+
+// xpm_generate_lines.c
+void	xpm_write_line1(int fd, char *name);
+void	xpm_write_line2(int fd, int width, int height);
+void	xpm_write_line3(int fd, char *color);
+void	xpm_write_line4(int fd, int width, int height);
+void	xpm_write_line5(int fd);
+
+// xpm_generate_utils.c
+void	xpm_write_check(int fd, char *str, int shouldFree);
+
+// ft_strjoin_utils.c
+char	*ft_strjoin3(char *one, char *two, char *three);
+
+// error_utils.c
+void	handle_error(char *msg);
+
+#endif // SO_LONG_H
