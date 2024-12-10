@@ -6,14 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 04:00:07 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 04:18:25 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "minilibx/mlx.h"
-#include <stddef.h>
 #include <fcntl.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -41,7 +41,7 @@ t_list	**parse_map_file(int fd, t_list **lst)
 	return (lst);
 }
 
-int key_event(int keycode)
+int	key_event(int keycode)
 {
 	ft_printf("key: %i\n", keycode);
 	if (keycode == 65307)
@@ -55,9 +55,14 @@ int	main(int argc, char *argv[])
 	int		map_fd;
 	char	*end_arg;
 	t_list	*map_lst;
+	void	*mlx_win;
+	int		lines;
+	int		columns;
+	void	*wall;
+	int		wall_width;
+	int		wall_height;
 
 	mlx = mlx_init();
-	void * mlx_win = mlx_new_window(mlx, 1280, 720, "test");
 	if (argc != 2)
 	{
 		ft_printf("Error\nusage: ./so_long <.ber_map_path>\n");
@@ -82,8 +87,12 @@ int	main(int argc, char *argv[])
 		ft_printf("Error\nfailed to parse map file to list\n");
 		exit(EXIT_FAILURE);
 	}
+	lines = ft_lstsize(map_lst);
+	columns = ft_strlen(map_lst->content);
+	mlx_win = mlx_new_window(mlx, columns*100, lines*100, "so_long");
+	wall = mlx_xpm_file_to_image(mlx, "textures/wall.xpm", &wall_width, &wall_height);
+	mlx_put_image_to_window(mlx, mlx_win, wall, 0, 0);
 	mlx_key_hook(mlx_win, key_event, NULL);
 	mlx_loop(mlx);
 	return (EXIT_SUCCESS);
 }
-
