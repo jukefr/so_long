@@ -77,7 +77,7 @@ void	xpm_write_check(int fd, char *str, int shouldFree)
 	if (shouldFree)
 		free(str);
 	if (write_ret == -1)
-		handle_error("Failed to write .xpm file...")
+		handle_error("Failed to write .xpm file...");
 }
 
 void	xpm_write_line1(int fd, char *name)
