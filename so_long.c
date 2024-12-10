@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 23:29:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 23:34:02 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,56 +54,12 @@ int	key_event(int keycode)
 	return (0);
 }
 
-int	main(int argc, char *argv[])
+void	draw_map(t_game game, t_list *map_lst, t_textures textures, int lines,
+		int columns)
 {
-	t_game		game;
-	int			map_fd;
-	char		*end_arg;
-	t_list		*map_lst;
-	int			lines;
-	int			columns;
-	t_textures	textures;
-	int			i;
-	int			j;
+	int	i;
+	int	j;
 
-	game.mlx = mlx_init();
-	if (argc != 2)
-		handle_error("Usage: ./so_long <.ber_map_path>");
-	end_arg = ft_substr(argv[1], ft_strlen(argv[1]) - 4, ft_strlen(argv[1])
-			- 1);
-	if (ft_strncmp(".ber", end_arg, 4))
-		handle_error("Map path does not end in .ber...");
-	map_fd = open(argv[1], O_RDONLY);
-	if (map_fd == -1)
-		handle_error("Cannot read map file...");
-	map_lst = NULL;
-	if (!parse_map_file(map_fd, &map_lst))
-		handle_error("Failed to parse map file to list...");
-	lines = ft_lstsize(map_lst);
-	columns = ft_strlen(map_lst->content);
-	ft_printf("lines: %i\n", lines);
-	ft_printf("columns: %i\n", columns);
-	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH, WINDOW_HEIGHT,
-			"so_long");
-	// generate textures
-	xpm_generate(columns, lines, "red", "wall");
-	xpm_generate(columns, lines, "blue", "collectible");
-	xpm_generate(columns, lines, "green", "exit");
-	xpm_generate(columns, lines, "yellow", "player");
-	xpm_generate(columns, lines, "gray", "empty");
-	// load textures
-	textures.wall.image = mlx_xpm_file_to_image(game.mlx, "textures/wall.xpm",
-			&textures.wall.width, &textures.wall.height);
-	textures.collectible.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/collectible.xpm", &textures.collectible.width,
-			&textures.collectible.height);
-	textures.exit.image = mlx_xpm_file_to_image(game.mlx, "textures/exit.xpm",
-			&textures.exit.width, &textures.exit.height);
-	textures.player.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/player.xpm", &textures.player.width,
-			&textures.player.height);
-	textures.empty.image = mlx_xpm_file_to_image(game.mlx, "textures/empty.xpm",
-			&textures.empty.width, &textures.empty.height);
 	i = 0;
 	while (i < lines)
 	{
@@ -135,6 +91,59 @@ int	main(int argc, char *argv[])
 		map_lst = map_lst->next;
 		i++;
 	}
+}
+
+int	main(int argc, char *argv[])
+{
+	t_game		game;
+	int			map_fd;
+	char		*end_arg;
+	t_list		*map_lst;
+	int			lines;
+	int			columns;
+	t_textures	textures;
+	int			i;
+	int			j;
+
+	game.mlx = mlx_init();
+	if (argc != 2)
+		handle_error("Usage: ./so_long <.ber_map_path>");
+	end_arg = ft_substr(argv[1], ft_strlen(argv[1]) - 4, ft_strlen(argv[1])
+			- 1);
+	if (ft_strncmp(".ber", end_arg, 4))
+		handle_error("Map path does not end in .ber...");
+	map_fd = open(argv[1], O_RDONLY);
+	if (map_fd == -1)
+		handle_error("Cannot read map file...");
+	map_lst = NULL;
+	if (!parse_map_file(map_fd, &map_lst))
+		handle_error("Failed to parse map file to list...");
+	lines = ft_lstsize(map_lst);
+	columns = ft_strlen(map_lst->content);
+	ft_printf("lines: %i\n", lines);
+	ft_printf("columns: %i\n", columns);
+	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / columns * columns,
+			WINDOW_HEIGHT / lines * lines, "so_long");
+	// generate textures
+	xpm_generate(columns, lines, "red", "wall");
+	xpm_generate(columns, lines, "yellow", "collectible");
+	xpm_generate(columns, lines, "green", "exit");
+	xpm_generate(columns, lines, "blue", "player");
+	xpm_generate(columns, lines, "gray", "empty");
+	// load textures
+	textures.wall.image = mlx_xpm_file_to_image(game.mlx, "textures/wall.xpm",
+			&textures.wall.width, &textures.wall.height);
+	textures.collectible.image = mlx_xpm_file_to_image(game.mlx,
+			"textures/collectible.xpm", &textures.collectible.width,
+			&textures.collectible.height);
+	textures.exit.image = mlx_xpm_file_to_image(game.mlx, "textures/exit.xpm",
+			&textures.exit.width, &textures.exit.height);
+	textures.player.image = mlx_xpm_file_to_image(game.mlx,
+			"textures/player.xpm", &textures.player.width,
+			&textures.player.height);
+	textures.empty.image = mlx_xpm_file_to_image(game.mlx, "textures/empty.xpm",
+			&textures.empty.width, &textures.empty.height);
+	draw_map(game, map_lst, textures, lines, columns);
 	mlx_key_hook(game.mlx_win, key_event, NULL);
 	mlx_loop(game.mlx);
 	return (EXIT_SUCCESS);

@@ -1,6 +1,6 @@
 static char *player[] = {
 "98 144 1 1 ",
-"  c yellow",
+"  c blue",
 "                                                                                                  ",
 "                                                                                                  ",
 "                                                                                                  ",
@@ -145,4 +145,4 @@ static char *player[] = {
 "                                                                                                  ",
 "                                                                                                  ",
 "                                                                                                  ",
-};
+};};
