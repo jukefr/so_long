@@ -6,21 +6,17 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 23:15:08 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 23:50:16 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SO_LONG_H
 # define SO_LONG_H
 
+# include "libft/libft.h"
+
 # define WINDOW_HEIGHT 720
 # define WINDOW_WIDTH 1280
-
-typedef struct s_game
-{
-	void		*mlx;
-	void		*mlx_win;
-}				t_game;
 
 typedef struct s_texture
 {
@@ -37,6 +33,23 @@ typedef struct s_textures
 	t_texture	player;
 	t_texture	empty;
 }				t_textures;
+
+typedef struct s_player
+{
+	int			x;
+	int			y;
+}				t_player;
+
+typedef struct s_game
+{
+	void		*mlx;
+	void		*mlx_win;
+	int			lines;
+	int			columns;
+	t_textures	textures;
+	t_player	player;
+	t_list		*map_lst;
+}				t_game;
 
 // xpm_generate.c
 void			xpm_generate(int cols, int lines, char *color, char *name);
