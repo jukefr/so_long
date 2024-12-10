@@ -6,12 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 21:09:53 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 04:00:07 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "minilibx/mlx.h"
+#include <stddef.h>
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -40,6 +41,14 @@ t_list	**parse_map_file(int fd, t_list **lst)
 	return (lst);
 }
 
+int key_event(int keycode)
+{
+	ft_printf("key: %i\n", keycode);
+	if (keycode == 65307)
+		exit(EXIT_SUCCESS);
+	return (0);
+}
+
 int	main(int argc, char *argv[])
 {
 	void	*mlx;
@@ -48,7 +57,7 @@ int	main(int argc, char *argv[])
 	t_list	*map_lst;
 
 	mlx = mlx_init();
-	mlx_new_window(mlx, 150, 150, "test");
+	void * mlx_win = mlx_new_window(mlx, 1280, 720, "test");
 	if (argc != 2)
 	{
 		ft_printf("Error\nusage: ./so_long <.ber_map_path>\n");
@@ -73,6 +82,8 @@ int	main(int argc, char *argv[])
 		ft_printf("Error\nfailed to parse map file to list\n");
 		exit(EXIT_FAILURE);
 	}
+	mlx_key_hook(mlx_win, key_event, NULL);
 	mlx_loop(mlx);
 	return (EXIT_SUCCESS);
 }
+
