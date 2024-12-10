@@ -6,11 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 19:05:48 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 20:48:18 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MAIN_H
 # define MAIN_H
+
+# define WINDOW_HEIGHT 720
+# define WINDOW_WIDTH 1280
 
 #endif
