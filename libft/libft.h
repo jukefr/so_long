@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 15:11:51 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 22:23:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/10 23:20:55 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ typedef struct s_list
 	struct s_list	*next;
 }					t_list;
 
-int					ft_isalpha(int c);
+int					ft_isalpha(int Zc);
 int					ft_isdigit(int c);
 int					ft_isalnum(int c);
 int					ft_isascii(int c);
