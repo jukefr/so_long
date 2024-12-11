@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:52:22 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:27:53 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:52:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,10 @@ void	xpm_write_line4(int fd, int width, int height)
 			xpm_write_check(fd, " ", 0);
 			j++;
 		}
-		if (j != width - 1)
+		if (i != height - 1)
 			xpm_write_check(fd, "\",\n", 0);
+		else
+			xpm_write_check(fd, "\"\n", 0);
 		i++;
 	}
 }
