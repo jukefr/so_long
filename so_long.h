@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:45:16 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:55:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ typedef struct s_game
 	void		*mlx_win;
 	int			lines;
 	int			columns;
+	int			collectibles;
 	t_textures	textures;
 	t_player	player;
 	t_list		*map_lst;

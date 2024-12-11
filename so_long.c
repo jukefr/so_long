@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:49:57 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 02:04:15 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,8 +93,11 @@ int	key_event(int keycode, t_game *game)
 	ft_printf("y: %i\n", game->player.y);
 	ft_printf("x_prev: %i\n", game->player.x_prev);
 	ft_printf("y_prev: %i\n", game->player.y_prev);
+	ft_printf("checking collision");
 	check_collision(game);
+	ft_printf("checking collectibles");
 	check_collectible(game);
+	ft_printf("checking exit");
 	check_exit(game);
 	draw(*game);
 	ft_printf("moves: %i\n", game->player.moves);
@@ -122,7 +125,29 @@ void	textures_load(t_game *game)
 
 int	count_collectibles(t_game game)
 {
-	
+	t_list	*current_line;
+	int		i;
+	int		j;
+	int		count;
+
+	current_line = game.map_lst;
+	i = 0;
+	count = 0;
+	while (i < game.lines)
+	{
+		j = 0;
+		while (j < game.columns)
+		{
+			if (((char *)current_line->content)[j] == 'C')
+			{
+				count++;
+			}
+			j++;
+		}
+		current_line = current_line->next;
+		i++;
+	}
+	return (count);
 }
 
 int	main(int argc, char *argv[])
@@ -148,6 +173,7 @@ int	main(int argc, char *argv[])
 		handle_error("Failed to parse map file to list...");
 	game.lines = ft_lstsize(game.map_lst);
 	game.columns = ft_strlen(game.map_lst->content);
+	game.collectibles = count_collectibles(game);
 	init_player(&game);
 	ft_printf("x: %i\n", game.player.x);
 	ft_printf("y: %i\n", game.player.y);
@@ -155,6 +181,7 @@ int	main(int argc, char *argv[])
 	ft_printf("y_prev: %i\n", game.player.y_prev);
 	ft_printf("lines: %i\n", game.lines);
 	ft_printf("columns: %i\n", game.columns);
+	ft_printf("collectibles: %i\n", game.collectibles);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
 	xpm_generate(game.columns, game.lines, "red", "wall");

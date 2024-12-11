@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:33:53 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:58:07 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +78,18 @@ void	draw_moves(t_game game)
 {
 	char	*moves;
 	char	*tmp;
+	char	*tmp2;
 
 	moves = ft_itoa(game.player.moves);
 	tmp = ft_strjoin("Moves: ", moves);
+	free(moves);
+	moves = ft_itoa(game.collectibles);
+	tmp2 = tmp;
+	tmp = ft_strjoin3(tmp, " Collectibles Left: ", moves);
+	free(moves);
+	free(tmp2);
 	mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 10, 0xFFFFFFFF,
 		tmp);
-	free(moves);
 	free(tmp);
 }
 
