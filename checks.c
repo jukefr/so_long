@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 01:43:08 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:45:40 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 06:01:23 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,13 @@
 
 void	check_collision(t_game *game)
 {
+	if (game->player.x < 0 || game->player.x >= game->columns
+		|| game->player.y < 0 || game->player.y >= game->lines)
+	{
+		game->player.x = game->player.x_prev;
+		game->player.y = game->player.y_prev;
+		return ;
+	}
 	if (game->map[game->player.y][game->player.x] == '1')
 	{
 		if (game->player.x > game->player.x_prev)
