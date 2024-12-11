@@ -6,16 +6,29 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:25:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 03:50:26 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "so_long.h"
 #include <fcntl.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
 
+void	xpm_write_check(int fd, char *str, int shouldFree)
+{
+	size_t	len;
+	int		write_ret;
+
+	len = ft_strlen(str);
+	write_ret = write(fd, str, len);
+	if (shouldFree)
+		free(str);
+	if (write_ret == -1)
+		handle_error("Failed to write .xpm file...");
+}
 void	xpm_generate(int cols, int lines, char *color, char *name)
 {
 	int width;

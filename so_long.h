@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:55:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 03:58:17 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ typedef struct s_textures
 	t_texture	wall;
 	t_texture	collectible;
 	t_texture	exit;
+	t_texture	exit_open;
 	t_texture	player;
 	t_texture	empty;
 }				t_textures;
@@ -50,12 +51,14 @@ typedef struct s_game
 	int			lines;
 	int			columns;
 	int			collectibles;
+	int			exit_reachable;
 	t_textures	textures;
 	t_player	player;
-	t_list		*map_lst;
+	char		**map;
 }				t_game;
 
 // xpm_generate.c
+void			xpm_write_check(int fd, char *str, int shouldFree);
 void			xpm_generate(int cols, int lines, char *color, char *name);
 
 // xpm_generate_lines.c
@@ -65,14 +68,9 @@ void			xpm_write_line3(int fd, char *color);
 void			xpm_write_line4(int fd, int width, int height);
 void			xpm_write_line5(int fd);
 
-// xpm_generate_utils.c
-void			xpm_write_check(int fd, char *str, int shouldFree);
-
-// ft_strjoin_utils.c
-char			*ft_strjoin3(char *one, char *two, char *three);
-
-// error_utils.c
+// utils.c
 void			handle_error(char *msg);
+char			*ft_strjoin3(char *one, char *two, char *three);
 
 // draw.c
 void			draw(t_game game);
@@ -84,5 +82,22 @@ void			draw_fill_empty(t_game game);
 void			check_collision(t_game *game);
 void			check_exit(t_game *game);
 void			check_collectible(t_game *game);
+
+// map_utils.c
+t_list			**parse_map_file(int fd, t_list **lst);
+void			free_map_array(char **map, int lines);
+char			**lst_to_array(t_list *lst, int lines);
+void			flood_fill(char **map, int x, int y, t_game *game);
+
+// map_checks1.c
+int				map_checks_is_5_characters(t_game game);
+int				map_checks_is_exit(t_game game);
+int				map_checks_is_player(t_game game);
+int				map_checks_is_collectibles(t_game game);
+int				map_checks_is_rectangle(t_game game);
+
+// map_checks2.c
+int				map_checks_is_walled(t_game game);
+int				map_checks_is_solvable(t_game game);
 
 #endif // SO_LONG_H

@@ -1,30 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   xpm_generate_utils.c                               :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/10 22:53:05 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 22:59:27 by kjullien         ###   ########.fr       */
+/*   Created: 2024/12/11 03:37:25 by kjullien          #+#    #+#             */
+/*   Updated: 2024/12/11 03:38:06 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "so_long.h"
-#include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 
-void	xpm_write_check(int fd, char *str, int shouldFree)
+char	*ft_strjoin3(char *one, char *two, char *three)
 {
-	size_t len;
-	int write_ret;
+	char	*str;
+	char	*tmp;
 
-	len = ft_strlen(str);
-	write_ret = write(fd, str, len);
-	if (shouldFree)
-		free(str);
-	if (write_ret == -1)
-		handle_error("Failed to write .xpm file...");
+	tmp = ft_strjoin(one, two);
+	str = ft_strjoin(tmp, three);
+	free(tmp);
+	return (str);
+}
+
+void	handle_error(char *msg)
+{
+	char	*tmp;
+
+	// TODO destroy/free/clean everything
+	tmp = ft_strjoin3("Error\n", msg, "\n");
+	perror(tmp);
+	free(tmp);
+	exit(EXIT_FAILURE);
 }

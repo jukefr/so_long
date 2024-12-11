@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 02:04:15 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 03:58:57 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,48 +18,18 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-t_list	**parse_map_file(int fd, t_list **lst)
-{
-	char	*line;
-	t_list	*new;
-	char	*tmp;
-
-	line = get_next_line(fd);
-	tmp = line;
-	line = ft_strtrim(line, "\n");
-	free(tmp);
-	while (line)
-	{
-		ft_printf("%s", line);
-		if (!line)
-			return (lst);
-		new = ft_lstnew(line);
-		if (!new)
-		{
-			ft_lstclear(lst, free);
-			return (NULL);
-		}
-		ft_lstadd_back(lst, new);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (lst);
-}
-
 void	init_player(t_game *game)
 {
-	t_list	*current_line;
-	int		i;
-	int		j;
+	int	i;
+	int	j;
 
-	current_line = game->map_lst;
 	i = 0;
 	while (i < game->lines)
 	{
 		j = 0;
 		while (j < game->columns)
 		{
-			if (((char *)current_line->content)[j] == 'P')
+			if (game->map[i][j] == 'P')
 			{
 				game->player.x = j;
 				game->player.y = i;
@@ -69,7 +39,6 @@ void	init_player(t_game *game)
 			}
 			j++;
 		}
-		current_line = current_line->next;
 		i++;
 	}
 }
@@ -93,14 +62,17 @@ int	key_event(int keycode, t_game *game)
 	ft_printf("y: %i\n", game->player.y);
 	ft_printf("x_prev: %i\n", game->player.x_prev);
 	ft_printf("y_prev: %i\n", game->player.y_prev);
-	ft_printf("checking collision");
-	check_collision(game);
-	ft_printf("checking collectibles");
-	check_collectible(game);
-	ft_printf("checking exit");
-	check_exit(game);
-	draw(*game);
-	ft_printf("moves: %i\n", game->player.moves);
+	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
+	{
+		ft_printf("checking collision");
+		check_collision(game);
+		ft_printf("checking collectibles");
+		check_collectible(game);
+		ft_printf("checking exit");
+		check_exit(game);
+		draw(*game);
+		ft_printf("moves: %i\n", game->player.moves);
+	}
 	return (0);
 }
 
@@ -115,6 +87,9 @@ void	textures_load(t_game *game)
 	game->textures.exit.image = mlx_xpm_file_to_image(game->mlx,
 			"textures/exit.xpm", &game->textures.exit.width,
 			&game->textures.exit.height);
+	game->textures.exit_open.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/exit-open.xpm", &game->textures.exit_open.width,
+			&game->textures.exit_open.height);
 	game->textures.player.image = mlx_xpm_file_to_image(game->mlx,
 			"textures/player.xpm", &game->textures.player.width,
 			&game->textures.player.height);
@@ -125,12 +100,10 @@ void	textures_load(t_game *game)
 
 int	count_collectibles(t_game game)
 {
-	t_list	*current_line;
-	int		i;
-	int		j;
-	int		count;
+	int	i;
+	int	j;
+	int	count;
 
-	current_line = game.map_lst;
 	i = 0;
 	count = 0;
 	while (i < game.lines)
@@ -138,13 +111,12 @@ int	count_collectibles(t_game game)
 		j = 0;
 		while (j < game.columns)
 		{
-			if (((char *)current_line->content)[j] == 'C')
+			if (game.map[i][j] == 'C')
 			{
 				count++;
 			}
 			j++;
 		}
-		current_line = current_line->next;
 		i++;
 	}
 	return (count);
@@ -157,6 +129,7 @@ int	main(int argc, char *argv[])
 	char	*end_arg;
 	int		i;
 	int		j;
+	t_list	*temp_lst;
 
 	game.mlx = mlx_init();
 	if (argc != 2)
@@ -168,11 +141,15 @@ int	main(int argc, char *argv[])
 	map_fd = open(argv[1], O_RDONLY);
 	if (map_fd == -1)
 		handle_error("Cannot read map file...");
-	game.map_lst = NULL;
-	if (!parse_map_file(map_fd, &game.map_lst))
-		handle_error("Failed to parse map file to list...");
-	game.lines = ft_lstsize(game.map_lst);
-	game.columns = ft_strlen(game.map_lst->content);
+	temp_lst = NULL;
+	if (!parse_map_file(map_fd, &temp_lst))
+		handle_error("Failed to parse map file...");
+	game.lines = ft_lstsize(temp_lst);
+	game.columns = ft_strlen(temp_lst->content);
+	game.map = lst_to_array(temp_lst, game.lines);
+	ft_lstclear(&temp_lst, free);
+	if (!game.map)
+		handle_error("Failed to convert map to array...");
 	game.collectibles = count_collectibles(game);
 	init_player(&game);
 	ft_printf("x: %i\n", game.player.x);
@@ -184,11 +161,12 @@ int	main(int argc, char *argv[])
 	ft_printf("collectibles: %i\n", game.collectibles);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
-	xpm_generate(game.columns, game.lines, "red", "wall");
-	xpm_generate(game.columns, game.lines, "yellow", "collectible");
-	xpm_generate(game.columns, game.lines, "green", "exit");
-	xpm_generate(game.columns, game.lines, "blue", "player");
-	xpm_generate(game.columns, game.lines, "gray", "empty");
+	xpm_generate(game.columns, game.lines, "#0C315B", "wall");
+	xpm_generate(game.columns, game.lines, "#c2cbd6", "collectible");
+	xpm_generate(game.columns, game.lines, "#C663C0", "exit");
+	xpm_generate(game.columns, game.lines, "#39A6C9", "exit-open");
+	xpm_generate(game.columns, game.lines, "#68A1DC", "player");
+	xpm_generate(game.columns, game.lines, "#5C67AB", "empty");
 	textures_load(&game);
 	draw(game);
 	mlx_key_hook(game.mlx_win, key_event, &game);
