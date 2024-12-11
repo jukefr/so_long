@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 23:50:16 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 00:46:36 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ typedef struct s_player
 {
 	int			x;
 	int			y;
+	int			x_prev;
+	int			y_prev;
 }				t_player;
 
 typedef struct s_game
@@ -69,5 +71,11 @@ char			*ft_strjoin3(char *one, char *two, char *three);
 
 // error_utils.c
 void			handle_error(char *msg);
+
+// draw.c
+void			draw(t_game game);
+void			draw_player(t_game game);
+void			draw_map(t_game game);
+void			draw_fill_empty(t_game game);
 
 #endif // SO_LONG_H

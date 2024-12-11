@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/10 23:55:19 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:08:58 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,8 @@ void	init_player(t_player *player, t_list *map_lst, int lines, int columns)
 			{
 				player->x = j;
 				player->y = i;
+				player->x_prev = j;
+				player->y_prev = i;
 			}
 			j++;
 		}
@@ -69,84 +71,72 @@ void	init_player(t_player *player, t_list *map_lst, int lines, int columns)
 	}
 }
 
-void	draw_fill_empty(t_game game, t_list *map_lst, t_textures textures,
-		int lines, int columns)
+void	check_collision(t_game *game)
 {
-	int	i;
-	int	j;
+	t_list	*current_line;
+	int		i;
 
+	current_line = game->map_lst;
 	i = 0;
-	while (i < lines)
+	while (i < game->player.y)
 	{
-		j = 0;
-		while (j < columns)
-		{
-			mlx_put_image_to_window(game.mlx, game.mlx_win,
-				textures.empty.image, j * textures.empty.width, i
-				* textures.empty.height);
-			j++;
-		}
-		map_lst = map_lst->next;
+		current_line = current_line->next;
 		i++;
+	}
+	if (((char *)current_line->content)[game->player.x] == '1')
+	{
+		if (game->player.x > game->player.x_prev)
+			game->player.x--;
+		else if (game->player.x < game->player.x_prev)
+			game->player.x++;
+		else if (game->player.y > game->player.y_prev)
+			game->player.y--;
+		else if (game->player.y < game->player.y_prev)
+			game->player.y++;
 	}
 }
 
-void	draw_map(t_game game, t_list *map_lst, t_textures textures, int lines,
-		int columns)
+void	check_exit(t_game *game)
 {
-	int	i;
-	int	j;
+	t_list	*current_line;
+	int		i;
 
+	current_line = game->map_lst;
 	i = 0;
-	while (i < lines)
+	while (i < game->player.y)
 	{
-		j = 0;
-		while (j < columns)
-		{
-			if (((char *)map_lst->content)[j] == '1')
-				mlx_put_image_to_window(game.mlx, game.mlx_win,
-					textures.wall.image, j * textures.wall.width, i
-					* textures.wall.height);
-			// else if (((char *)map_lst->content)[j] == '0')
-			// 	mlx_put_image_to_window(game.mlx, game.mlx_win,
-			// 		textures.empty.image, j * textures.empty.width, i
-			// 		* textures.empty.height);
-			else if (((char *)map_lst->content)[j] == 'C')
-				mlx_put_image_to_window(game.mlx, game.mlx_win,
-					textures.collectible.image, j * textures.collectible.width,
-					i * textures.collectible.height);
-			else if (((char *)map_lst->content)[j] == 'E')
-				mlx_put_image_to_window(game.mlx, game.mlx_win,
-					textures.exit.image, j * textures.exit.width, i
-					* textures.exit.height);
-			// else if (((char *)map_lst->content)[j] == 'P')
-			// 	mlx_put_image_to_window(game.mlx, game.mlx_win,
-			// 		textures.player.image, j * textures.player.width, i
-			// 		* textures.player.height);
-			j++;
-		}
-		map_lst = map_lst->next;
+		current_line = current_line->next;
 		i++;
+	}
+	if (((char *)current_line->content)[game->player.x] == 'E')
+	{
+		exit(EXIT_SUCCESS);
 	}
 }
 
-void	draw_player(t_game game, t_player player, t_textures textures)
+void	check_collectible(t_game *game)
 {
-	mlx_put_image_to_window(game.mlx, game.mlx_win, textures.player.image,
-		player.x * textures.player.width, player.y * textures.player.height);
-}
+	t_list	*current_line;
+	int		i;
 
-void	draw(t_game game)
-{
-	draw_fill_empty(game, game.map_lst, game.textures, game.lines,
-		game.columns);
-	draw_map(game, game.map_lst, game.textures, game.lines, game.columns);
-	draw_player(game, game.player, game.textures);
+	current_line = game->map_lst;
+	i = 0;
+	while (i < game->player.y)
+	{
+		current_line = current_line->next;
+		i++;
+	}
+	if (((char *)current_line->content)[game->player.x] == 'C')
+	{
+		((char *)current_line->content)[game->player.x] = '0';
+	}
 }
 
 int	key_event(int keycode, t_game *game)
 {
 	ft_printf("key: %i\n", keycode);
+	game->player.x_prev = game->player.x;
+	game->player.y_prev = game->player.y;
 	if (keycode == 97)
 		game->player.x--;
 	else if (keycode == 100)
@@ -157,6 +147,13 @@ int	key_event(int keycode, t_game *game)
 		game->player.y++;
 	else if (keycode == 65307)
 		exit(EXIT_SUCCESS);
+	ft_printf("x: %i\n", game->player.x);
+	ft_printf("y: %i\n", game->player.y);
+	ft_printf("x_prev: %i\n", game->player.x_prev);
+	ft_printf("y_prev: %i\n", game->player.y_prev);
+	check_collision(game);
+	check_collectible(game);
+	check_exit(game);
 	draw(*game);
 	return (0);
 }
@@ -185,6 +182,10 @@ int	main(int argc, char *argv[])
 	game.lines = ft_lstsize(game.map_lst);
 	game.columns = ft_strlen(game.map_lst->content);
 	init_player(&game.player, game.map_lst, game.lines, game.columns);
+	ft_printf("x: %i\n", game.player.x);
+	ft_printf("y: %i\n", game.player.y);
+	ft_printf("x_prev: %i\n", game.player.x_prev);
+	ft_printf("y_prev: %i\n", game.player.y_prev);
 	ft_printf("lines: %i\n", game.lines);
 	ft_printf("columns: %i\n", game.columns);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
@@ -211,6 +212,7 @@ int	main(int argc, char *argv[])
 	game.textures.empty.image = mlx_xpm_file_to_image(game.mlx,
 			"textures/empty.xpm", &game.textures.empty.width,
 			&game.textures.empty.height);
+	draw(game);
 	mlx_key_hook(game.mlx_win, key_event, &game);
 	mlx_loop(game.mlx);
 	return (EXIT_SUCCESS);
