@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 01:43:08 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:32:34 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:45:40 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	check_exit(t_game *game)
 	{
 		if (game->collectibles == 0)
 		{
+			ft_printf("Solved the map in [%i] moves.\n", game->player.moves);
 			cleanup(game);
 			exit(EXIT_SUCCESS);
 		}

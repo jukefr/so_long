@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:35:41 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:40:17 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,13 +152,12 @@ int	main(int argc, char *argv[])
 		return (EXIT_FAILURE);
 	}
 	init_player(&game);
-	// TODO: this makes us segfault now lmao
-	// if (!map_checks_is_solvable(game))
-	// 	handle_error("Map must be solvable");
+	if (!map_checks_is_solvable(game))
+		handle_error("Map must be solvable...", &game);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
 	xpm_generate(game.columns, game.lines, "#0C315B", "wall");
-	xpm_generate(game.columns, game.lines, "#c2cbd6", "collectible");
+	xpm_generate(game.columns, game.lines, "#C2CBD6", "collectible");
 	xpm_generate(game.columns, game.lines, "#C663C0", "exit");
 	xpm_generate(game.columns, game.lines, "#39A6C9", "exit-open");
 	xpm_generate(game.columns, game.lines, "#68A1DC", "player");

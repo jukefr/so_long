@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:37:25 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:32:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:41:10 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	handle_error(char *msg, t_game *game)
 {
 	char	*tmp;
 
-	tmp = ft_strjoin3("Error\n", msg, "\n");
+	tmp = ft_strjoin("Error\n", msg);
 	perror(tmp);
 	free(tmp);
 	cleanup(game);
