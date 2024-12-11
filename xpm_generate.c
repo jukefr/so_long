@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 03:50:26 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:27:28 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	xpm_write_check(int fd, char *str, int shouldFree)
 	if (shouldFree)
 		free(str);
 	if (write_ret == -1)
-		handle_error("Failed to write .xpm file...");
+		handle_error("Failed to write .xpm file...", NULL);
 }
 void	xpm_generate(int cols, int lines, char *color, char *name)
 {
@@ -42,7 +42,7 @@ void	xpm_generate(int cols, int lines, char *color, char *name)
 	fd = open(filename, O_RDWR);
 	free(filename);
 	if (fd == -1)
-		handle_error("Failed to open .xpm file...");
+		handle_error("Failed to open .xpm file...", NULL);
 	xpm_write_line1(fd, name);
 	xpm_write_line2(fd, width, height);
 	xpm_write_line3(fd, color);

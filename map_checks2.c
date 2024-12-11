@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 04:28:52 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:23:01 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,22 +57,22 @@ int	map_checks_is_solvable(t_game game)
 int	map_checks_validate_map(t_game game)
 {
 	if (!map_checks_is_rectangle(game))
-		handle_error("Map is not rectangular");
+		handle_error("Map is not rectangular", &game);
 
 	if (!map_checks_is_5_characters(game))
-		handle_error("Map contains invalid characters");
+		handle_error("Map contains invalid characters", &game);
 
 	if (!map_checks_is_exit(game))
-		handle_error("Map must have exactly one exit");
+		handle_error("Map must have exactly one exit", &game);
 
 	if (!map_checks_is_player(game))
-		handle_error("Map must have exactly one player");
+		handle_error("Map must have exactly one player", &game);
 
 	if (!map_checks_is_collectibles(game))
-		handle_error("Map must have at least one collectible");
+		handle_error("Map must have at least one collectible", &game);
 
 	if (!map_checks_is_walled(game))
-		handle_error("Map must be surrounded by walls");
+		handle_error("Map must be surrounded by walls", &game);
 
 	return (1);
 }

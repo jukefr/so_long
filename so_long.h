@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 04:18:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:31:10 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,8 @@ void			xpm_write_line4(int fd, int width, int height);
 void			xpm_write_line5(int fd);
 
 // utils.c
-void			handle_error(char *msg);
+void			handle_error(char *msg, t_game *game);
+void			cleanup(t_game *game);
 char			*ft_strjoin3(char *one, char *two, char *three);
 
 // draw.c

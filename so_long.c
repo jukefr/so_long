@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 04:33:47 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 05:35:41 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,17 +47,19 @@ int	key_event(int keycode, t_game *game)
 {
 	game->player.x_prev = game->player.x;
 	game->player.y_prev = game->player.y;
-	// Check boundaries before updating position
-	if (keycode == 97 && game->player.x > 0) // Left
+	if (keycode == 97 && game->player.x > 0)
 		game->player.x--;
-	else if (keycode == 100 && game->player.x < game->columns - 1) // Right
+	else if (keycode == 100 && game->player.x < game->columns - 1)
 		game->player.x++;
-	else if (keycode == 119 && game->player.y > 0) // Up
+	else if (keycode == 119 && game->player.y > 0)
 		game->player.y--;
-	else if (keycode == 115 && game->player.y < game->lines - 1) // Down
+	else if (keycode == 115 && game->player.y < game->lines - 1)
 		game->player.y++;
 	else if (keycode == 65307)
+	{
+		cleanup(game);
 		exit(EXIT_SUCCESS);
+	}
 	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
 	{
 		check_collision(game);
@@ -125,26 +127,30 @@ int	main(int argc, char *argv[])
 
 	game.mlx = mlx_init();
 	if (argc != 2)
-		handle_error("Usage: ./so_long <.ber_map_path>");
+		handle_error("Usage: ./so_long <.ber_map_path>", NULL);
 	end_arg = ft_substr(argv[1], ft_strlen(argv[1]) - 4, ft_strlen(argv[1])
 			- 1);
 	if (ft_strncmp(".ber", end_arg, 4))
-		handle_error("Map path does not end in .ber...");
+		handle_error("Map path does not end in .ber...", NULL);
+	free(end_arg);
 	map_fd = open(argv[1], O_RDONLY);
 	if (map_fd == -1)
-		handle_error("Cannot read map file...");
+		handle_error("Cannot read map file...", NULL);
 	temp_lst = NULL;
 	if (!parse_map_file(map_fd, &temp_lst))
-		handle_error("Failed to parse map file...");
+		handle_error("Failed to parse map file...", NULL);
 	game.lines = ft_lstsize(temp_lst);
 	game.columns = ft_strlen(temp_lst->content);
 	game.map = lst_to_array(temp_lst, game.lines);
 	ft_lstclear(&temp_lst, free);
 	if (!game.map)
-		handle_error("Failed to convert map to array...");
+		handle_error("Failed to convert map to array...", &game);
 	game.collectibles = count_collectibles(game);
 	if (!map_checks_validate_map(game))
+	{
+		cleanup(&game);
 		return (EXIT_FAILURE);
+	}
 	init_player(&game);
 	// TODO: this makes us segfault now lmao
 	// if (!map_checks_is_solvable(game))
@@ -161,5 +167,6 @@ int	main(int argc, char *argv[])
 	draw(game);
 	mlx_key_hook(game.mlx_win, key_event, &game);
 	mlx_loop(game.mlx);
+	cleanup(&game);
 	return (EXIT_SUCCESS);
 }
