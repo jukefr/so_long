@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 04:00:36 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 04:34:05 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,12 +113,8 @@ void	draw_moves(t_game game)
 
 void	draw(t_game game)
 {
-	ft_printf("draw_fill_empty\n");
 	draw_fill_empty(game);
-	ft_printf("draw_map\n");
 	draw_map(game);
-	ft_printf("draw_player\n");
 	draw_player(game);
-	ft_printf("draw_moves\n");
 	draw_moves(game);
 }

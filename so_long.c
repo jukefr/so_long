@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 04:32:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 04:33:47 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ void	init_player(t_game *game)
 
 int	key_event(int keycode, t_game *game)
 {
-	ft_printf("key: %i\n", keycode);
 	game->player.x_prev = game->player.x;
 	game->player.y_prev = game->player.y;
 	// Check boundaries before updating position
@@ -59,20 +58,12 @@ int	key_event(int keycode, t_game *game)
 		game->player.y++;
 	else if (keycode == 65307)
 		exit(EXIT_SUCCESS);
-	ft_printf("x: %i\n", game->player.x);
-	ft_printf("y: %i\n", game->player.y);
-	ft_printf("x_prev: %i\n", game->player.x_prev);
-	ft_printf("y_prev: %i\n", game->player.y_prev);
 	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
 	{
-		ft_printf("checking collision");
 		check_collision(game);
-		ft_printf("checking collectibles");
 		check_collectible(game);
-		ft_printf("checking exit");
 		check_exit(game);
 		draw(*game);
-		ft_printf("moves: %i\n", game->player.moves);
 	}
 	return (0);
 }
@@ -158,13 +149,6 @@ int	main(int argc, char *argv[])
 	// TODO: this makes us segfault now lmao
 	// if (!map_checks_is_solvable(game))
 	// 	handle_error("Map must be solvable");
-	ft_printf("x: %i\n", game.player.x);
-	ft_printf("y: %i\n", game.player.y);
-	ft_printf("x_prev: %i\n", game.player.x_prev);
-	ft_printf("y_prev: %i\n", game.player.y_prev);
-	ft_printf("lines: %i\n", game.lines);
-	ft_printf("columns: %i\n", game.columns);
-	ft_printf("collectibles: %i\n", game.collectibles);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
 	xpm_generate(game.columns, game.lines, "#0C315B", "wall");
