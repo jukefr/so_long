@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 00:46:36 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:21:37 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ typedef struct s_player
 	int			y;
 	int			x_prev;
 	int			y_prev;
+	int			moves;
 }				t_player;
 
 typedef struct s_game

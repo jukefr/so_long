@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:08:58 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:23:24 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,27 +46,30 @@ t_list	**parse_map_file(int fd, t_list **lst)
 	return (lst);
 }
 
-void	init_player(t_player *player, t_list *map_lst, int lines, int columns)
+void	init_player(t_game *game)
 {
-	int	i;
-	int	j;
+	t_list	*current_line;
+	int		i;
+	int		j;
 
+	current_line = game->map_lst;
 	i = 0;
-	while (i < lines)
+	while (i < game->lines)
 	{
 		j = 0;
-		while (j < columns)
+		while (j < game->columns)
 		{
-			if (((char *)map_lst->content)[j] == 'P')
+			if (((char *)current_line->content)[j] == 'P')
 			{
-				player->x = j;
-				player->y = i;
-				player->x_prev = j;
-				player->y_prev = i;
+				game->player.x = j;
+				game->player.y = i;
+				game->player.x_prev = j;
+				game->player.y_prev = i;
+				game->player.moves = 0;
 			}
 			j++;
 		}
-		map_lst = map_lst->next;
+		current_line = current_line->next;
 		i++;
 	}
 }
@@ -93,6 +96,10 @@ void	check_collision(t_game *game)
 			game->player.y--;
 		else if (game->player.y < game->player.y_prev)
 			game->player.y++;
+	}
+	else
+	{
+		game->player.moves++;
 	}
 }
 
@@ -155,6 +162,7 @@ int	key_event(int keycode, t_game *game)
 	check_collectible(game);
 	check_exit(game);
 	draw(*game);
+	ft_printf("moves: %i\n", game->player.moves);
 	return (0);
 }
 
@@ -181,7 +189,7 @@ int	main(int argc, char *argv[])
 		handle_error("Failed to parse map file to list...");
 	game.lines = ft_lstsize(game.map_lst);
 	game.columns = ft_strlen(game.map_lst->content);
-	init_player(&game.player, game.map_lst, game.lines, game.columns);
+	init_player(&game);
 	ft_printf("x: %i\n", game.player.x);
 	ft_printf("y: %i\n", game.player.y);
 	ft_printf("x_prev: %i\n", game.player.x_prev);

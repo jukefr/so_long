@@ -6,10 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 00:44:38 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:33:53 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "minilibx/mlx.h"
 #include "so_long.h"
 #include <stdlib.h>
@@ -50,10 +51,6 @@ void	draw_map(t_game game)
 				mlx_put_image_to_window(game.mlx, game.mlx_win,
 					game.textures.wall.image, j * game.textures.wall.width, i
 					* game.textures.wall.height);
-			// else if (((char *)map_lst->content)[j] == '0')
-			// 	mlx_put_image_to_window(game.mlx, game.mlx_win,
-			// 		textures.empty.image, j * textures.empty.width, i
-			// 		* textures.empty.height);
 			else if (((char *)game.map_lst->content)[j] == 'C')
 				mlx_put_image_to_window(game.mlx, game.mlx_win,
 					game.textures.collectible.image, j
@@ -63,10 +60,6 @@ void	draw_map(t_game game)
 				mlx_put_image_to_window(game.mlx, game.mlx_win,
 					game.textures.exit.image, j * game.textures.exit.width, i
 					* game.textures.exit.height);
-			// else if (((char *)map_lst->content)[j] == 'P')
-			// 	mlx_put_image_to_window(game.mlx, game.mlx_win,
-			// 		textures.player.image, j * textures.player.width, i
-			// 		* textures.player.height);
 			j++;
 		}
 		game.map_lst = game.map_lst->next;
@@ -81,9 +74,27 @@ void	draw_player(t_game game)
 		* game.textures.player.height);
 }
 
+void	draw_moves(t_game game)
+{
+	char	*moves;
+	char	*tmp;
+
+	moves = ft_itoa(game.player.moves);
+	tmp = ft_strjoin("Moves: ", moves);
+	mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 10, 0xFFFFFFFF,
+		tmp);
+	free(moves);
+	free(tmp);
+}
+
 void	draw(t_game game)
 {
+	ft_printf("draw_fill_empty\n");
 	draw_fill_empty(game);
+	ft_printf("draw_map\n");
 	draw_map(game);
+	ft_printf("draw_player\n");
 	draw_player(game);
+	ft_printf("draw_moves\n");
+	draw_moves(game);
 }
