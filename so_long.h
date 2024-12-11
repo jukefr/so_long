@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 03:58:17 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 04:18:33 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,12 @@
 
 # include "libft/libft.h"
 
-# define WINDOW_HEIGHT 720
-# define WINDOW_WIDTH 1280
+# ifndef WINDOW_HEIGHT
+#  define WINDOW_HEIGHT 720
+# endif
+# ifndef WINDOW_WIDTH
+#  define WINDOW_WIDTH 1280
+# endif
 
 typedef struct s_texture
 {
@@ -99,5 +103,6 @@ int				map_checks_is_rectangle(t_game game);
 // map_checks2.c
 int				map_checks_is_walled(t_game game);
 int				map_checks_is_solvable(t_game game);
+int				map_checks_validate_map(t_game game);
 
 #endif // SO_LONG_H

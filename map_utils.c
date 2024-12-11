@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 02:58:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 03:47:48 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 04:27:28 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,19 @@ t_list	**parse_map_file(int fd, t_list **lst)
 	char	*tmp;
 
 	line = get_next_line(fd);
-	tmp = line;
-	line = ft_strtrim(line, "\n");
-	free(tmp);
 	while (line)
 	{
-		ft_printf("%s", line);
 		if (!line)
 			return (lst);
-		new = ft_lstnew(line);
+		tmp = ft_strtrim(line, "\n");
+		free(line);
+		if (!tmp)
+			return (NULL);
+		ft_printf("%s\n", tmp);
+		new = ft_lstnew(tmp);
 		if (!new)
 		{
+			free(tmp);
 			ft_lstclear(lst, free);
 			return (NULL);
 		}

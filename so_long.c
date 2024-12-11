@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 03:58:57 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 04:32:22 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,14 @@ int	key_event(int keycode, t_game *game)
 	ft_printf("key: %i\n", keycode);
 	game->player.x_prev = game->player.x;
 	game->player.y_prev = game->player.y;
-	if (keycode == 97)
+	// Check boundaries before updating position
+	if (keycode == 97 && game->player.x > 0) // Left
 		game->player.x--;
-	else if (keycode == 100)
+	else if (keycode == 100 && game->player.x < game->columns - 1) // Right
 		game->player.x++;
-	else if (keycode == 119)
+	else if (keycode == 119 && game->player.y > 0) // Up
 		game->player.y--;
-	else if (keycode == 115)
+	else if (keycode == 115 && game->player.y < game->lines - 1) // Down
 		game->player.y++;
 	else if (keycode == 65307)
 		exit(EXIT_SUCCESS);
@@ -151,7 +152,12 @@ int	main(int argc, char *argv[])
 	if (!game.map)
 		handle_error("Failed to convert map to array...");
 	game.collectibles = count_collectibles(game);
+	if (!map_checks_validate_map(game))
+		return (EXIT_FAILURE);
 	init_player(&game);
+	// TODO: this makes us segfault now lmao
+	// if (!map_checks_is_solvable(game))
+	// 	handle_error("Map must be solvable");
 	ft_printf("x: %i\n", game.player.x);
 	ft_printf("y: %i\n", game.player.y);
 	ft_printf("x_prev: %i\n", game.player.x_prev);
