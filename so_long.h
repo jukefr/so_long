@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:21:37 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:45:16 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,5 +78,10 @@ void			draw(t_game game);
 void			draw_player(t_game game);
 void			draw_map(t_game game);
 void			draw_fill_empty(t_game game);
+
+// checks.c
+void			check_collision(t_game *game);
+void			check_exit(t_game *game);
+void			check_collectible(t_game *game);
 
 #endif // SO_LONG_H

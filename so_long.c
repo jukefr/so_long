@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 01:23:24 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/11 01:49:57 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,71 +74,6 @@ void	init_player(t_game *game)
 	}
 }
 
-void	check_collision(t_game *game)
-{
-	t_list	*current_line;
-	int		i;
-
-	current_line = game->map_lst;
-	i = 0;
-	while (i < game->player.y)
-	{
-		current_line = current_line->next;
-		i++;
-	}
-	if (((char *)current_line->content)[game->player.x] == '1')
-	{
-		if (game->player.x > game->player.x_prev)
-			game->player.x--;
-		else if (game->player.x < game->player.x_prev)
-			game->player.x++;
-		else if (game->player.y > game->player.y_prev)
-			game->player.y--;
-		else if (game->player.y < game->player.y_prev)
-			game->player.y++;
-	}
-	else
-	{
-		game->player.moves++;
-	}
-}
-
-void	check_exit(t_game *game)
-{
-	t_list	*current_line;
-	int		i;
-
-	current_line = game->map_lst;
-	i = 0;
-	while (i < game->player.y)
-	{
-		current_line = current_line->next;
-		i++;
-	}
-	if (((char *)current_line->content)[game->player.x] == 'E')
-	{
-		exit(EXIT_SUCCESS);
-	}
-}
-
-void	check_collectible(t_game *game)
-{
-	t_list	*current_line;
-	int		i;
-
-	current_line = game->map_lst;
-	i = 0;
-	while (i < game->player.y)
-	{
-		current_line = current_line->next;
-		i++;
-	}
-	if (((char *)current_line->content)[game->player.x] == 'C')
-	{
-		((char *)current_line->content)[game->player.x] = '0';
-	}
-}
-
 int	key_event(int keycode, t_game *game)
 {
 	ft_printf("key: %i\n", keycode);
@@ -164,6 +99,30 @@ int	key_event(int keycode, t_game *game)
 	draw(*game);
 	ft_printf("moves: %i\n", game->player.moves);
 	return (0);
+}
+
+void	textures_load(t_game *game)
+{
+	game->textures.wall.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/wall.xpm", &game->textures.wall.width,
+			&game->textures.wall.height);
+	game->textures.collectible.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/collectible.xpm", &game->textures.collectible.width,
+			&game->textures.collectible.height);
+	game->textures.exit.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/exit.xpm", &game->textures.exit.width,
+			&game->textures.exit.height);
+	game->textures.player.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/player.xpm", &game->textures.player.width,
+			&game->textures.player.height);
+	game->textures.empty.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/empty.xpm", &game->textures.empty.width,
+			&game->textures.empty.height);
+}
+
+int	count_collectibles(t_game game)
+{
+	
 }
 
 int	main(int argc, char *argv[])
@@ -198,28 +157,12 @@ int	main(int argc, char *argv[])
 	ft_printf("columns: %i\n", game.columns);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
-	// generate textures
 	xpm_generate(game.columns, game.lines, "red", "wall");
 	xpm_generate(game.columns, game.lines, "yellow", "collectible");
 	xpm_generate(game.columns, game.lines, "green", "exit");
 	xpm_generate(game.columns, game.lines, "blue", "player");
 	xpm_generate(game.columns, game.lines, "gray", "empty");
-	// load textures
-	game.textures.wall.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/wall.xpm", &game.textures.wall.width,
-			&game.textures.wall.height);
-	game.textures.collectible.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/collectible.xpm", &game.textures.collectible.width,
-			&game.textures.collectible.height);
-	game.textures.exit.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/exit.xpm", &game.textures.exit.width,
-			&game.textures.exit.height);
-	game.textures.player.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/player.xpm", &game.textures.player.width,
-			&game.textures.player.height);
-	game.textures.empty.image = mlx_xpm_file_to_image(game.mlx,
-			"textures/empty.xpm", &game.textures.empty.width,
-			&game.textures.empty.height);
+	textures_load(&game);
 	draw(game);
 	mlx_key_hook(game.mlx_win, key_event, &game);
 	mlx_loop(game.mlx);

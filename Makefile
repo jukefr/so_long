@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/11 00:53:58 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/11 01:45:22 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ FLAGS 				:= -Wall -Wextra -Werror -g3
 LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext -lm
 
 SOURCES 			:= so_long.c error_utils.c ft_strjoin_utils.c xpm_generate_utils.c \
-	xpm_generate.c xpm_generate_lines.c draw.c
+	xpm_generate.c xpm_generate_lines.c draw.c checks.c
 OBJECTS 			:= $(SOURCES:.c=.o)
 
 MLX_NAME			:= minilibx/libmlx.a
