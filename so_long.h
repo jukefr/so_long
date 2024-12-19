@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:31:10 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 15:26:50 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,47 +61,44 @@ typedef struct s_game
 	char		**map;
 }				t_game;
 
-// xpm_generate.c
 void			xpm_write_check(int fd, char *str, int shouldFree);
 void			xpm_generate(int cols, int lines, char *color, char *name);
+void			xpm_generate_all(t_game game);
 
-// xpm_generate_lines.c
 void			xpm_write_line1(int fd, char *name);
 void			xpm_write_line2(int fd, int width, int height);
 void			xpm_write_line3(int fd, char *color);
 void			xpm_write_line4(int fd, int width, int height);
 void			xpm_write_line5(int fd);
 
-// utils.c
 void			handle_error(char *msg, t_game *game);
 void			cleanup(t_game *game);
 char			*ft_strjoin3(char *one, char *two, char *three);
+int				successful_close(t_game *game);
 
-// draw.c
-void			draw(t_game game);
 void			draw_player(t_game game);
 void			draw_map(t_game game);
 void			draw_fill_empty(t_game game);
+void			draw_moves(t_game game);
+void			draw_exit(t_game game, int i, int j);
 
-// checks.c
+void			draw(t_game game);
+
 void			check_collision(t_game *game);
 void			check_exit(t_game *game);
 void			check_collectible(t_game *game);
 
-// map_utils.c
 t_list			**parse_map_file(int fd, t_list **lst);
 void			free_map_array(char **map, int lines);
 char			**lst_to_array(t_list *lst, int lines);
 void			flood_fill(char **map, int x, int y, t_game *game);
 
-// map_checks1.c
 int				map_checks_is_5_characters(t_game game);
 int				map_checks_is_exit(t_game game);
 int				map_checks_is_player(t_game game);
 int				map_checks_is_collectibles(t_game game);
 int				map_checks_is_rectangle(t_game game);
 
-// map_checks2.c
 int				map_checks_is_walled(t_game game);
 int				map_checks_is_solvable(t_game game);
 int				map_checks_validate_map(t_game game);

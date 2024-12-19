@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 05:43:05 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 14:56:05 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,14 @@ void	xpm_generate(int cols, int lines, char *color, char *name)
 	xpm_write_line4(fd, width, height);
 	xpm_write_line5(fd);
 	close(fd);
+}
+
+void xpm_generate_all(t_game game)
+{
+	xpm_generate(game.columns, game.lines, "#0C315B", "wall");
+	xpm_generate(game.columns, game.lines, "#C2CBD6", "collectible");
+	xpm_generate(game.columns, game.lines, "#C663C0", "exit");
+	xpm_generate(game.columns, game.lines, "#39A6C9", "exit-open");
+	xpm_generate(game.columns, game.lines, "#68A1DC", "player");
+	xpm_generate(game.columns, game.lines, "#5C67AB", "empty");
 }
