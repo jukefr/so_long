@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:15:27 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 19:13:11 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,7 @@ void			utils_xpm_generate_line_5(int fd);
 
 // utils.c
 char			*utils_strjoin_3(char *one, char *two, char *three);
+void			utils_init_checks(int map_fd, char *str, t_game *game);
 
 // xpm.c
 void			xpm_write_check(int fd, char *str, int shouldFree);
