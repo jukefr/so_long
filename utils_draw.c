@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:23:14 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 17:43:50 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "so_long.h"
 #include <stdlib.h>
 
-void	draw_fill_empty(t_game game)
+void	utils_draw_fill_empty(t_game game)
 {
 	int	i;
 	int	j;
@@ -35,7 +35,7 @@ void	draw_fill_empty(t_game game)
 	}
 }
 
-void	draw_exit(t_game game, int i, int j)
+void	utils_draw_exit(t_game game, int i, int j)
 {
 	if (game.collectibles == 0)
 	{
@@ -51,7 +51,7 @@ void	draw_exit(t_game game, int i, int j)
 	}
 }
 
-void	draw_map(t_game game)
+void	utils_draw_map(t_game game)
 {
 	int	i;
 	int	j;
@@ -72,21 +72,21 @@ void	draw_map(t_game game)
 					* game.textures.collectible.width, i
 					* game.textures.collectible.height);
 			else if (game.map[i][j] == 'E')
-				draw_exit(game, i, j);
+				utils_draw_exit(game, i, j);
 			j++;
 		}
 		i++;
 	}
 }
 
-void	draw_player(t_game game)
+void	utils_draw_player(t_game game)
 {
 	mlx_put_image_to_window(game.mlx, game.mlx_win, game.textures.player.image,
 		game.player.x * game.textures.player.width, game.player.y
 		* game.textures.player.height);
 }
 
-void	draw_moves(t_game game)
+void	utils_draw_text(t_game game)
 {
 	char	*moves;
 	char	*tmp;

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:26:50 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:07:24 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,46 +61,65 @@ typedef struct s_game
 	char		**map;
 }				t_game;
 
-void			xpm_write_check(int fd, char *str, int shouldFree);
-void			xpm_generate(int cols, int lines, char *color, char *name);
-void			xpm_generate_all(t_game game);
+// checks_collision.c
+void			checks_collision_walls(t_game *game);
+void			checks_collision_exit(t_game *game);
+void			checks_collision_collectible(t_game *game);
 
-void			xpm_write_line1(int fd, char *name);
-void			xpm_write_line2(int fd, int width, int height);
-void			xpm_write_line3(int fd, char *color);
-void			xpm_write_line4(int fd, int width, int height);
-void			xpm_write_line5(int fd);
+// checks_map_1.c
+int				checks_map_5_char(t_game game);
+int				checks_map_is_exit(t_game game);
+int				checks_map_is_player(t_game game);
+int				checks_map_is_collectibles(t_game game);
+int				checks_map_is_rectangle(t_game game);
 
-void			handle_error(char *msg, t_game *game);
-void			cleanup(t_game *game);
-char			*ft_strjoin3(char *one, char *two, char *three);
-int				successful_close(t_game *game);
+// checks_map_2.c
+int				checks_map_is_walled(t_game game);
+int				checks_map_is_solvable(t_game game);
+int				checks_map_all(t_game game);
 
-void			draw_player(t_game game);
-void			draw_map(t_game game);
-void			draw_fill_empty(t_game game);
-void			draw_moves(t_game game);
-void			draw_exit(t_game game, int i, int j);
-
+// draw.c
 void			draw(t_game game);
 
-void			check_collision(t_game *game);
-void			check_exit(t_game *game);
-void			check_collectible(t_game *game);
+// so_long.c
+// TODO: cleanup
+void			init_player(t_game *game);
+int				key_event(int keycode, t_game *game);
+void			textures_load(t_game *game);
+int				count_collectibles(t_game game);
 
-t_list			**parse_map_file(int fd, t_list **lst);
-void			free_map_array(char **map, int lines);
-char			**lst_to_array(t_list *lst, int lines);
-void			flood_fill(char **map, int x, int y, t_game *game);
+// utils_draw.c
+void			utils_draw_fill_empty(t_game game);
+void			utils_draw_exit(t_game game, int i, int j);
+void			utils_draw_map(t_game game);
+void			utils_draw_player(t_game game);
+void			utils_draw_text(t_game game);
 
-int				map_checks_is_5_characters(t_game game);
-int				map_checks_is_exit(t_game game);
-int				map_checks_is_player(t_game game);
-int				map_checks_is_collectibles(t_game game);
-int				map_checks_is_rectangle(t_game game);
+// utils_events.c
+void			utils_events_cleanup(t_game *game);
+void			utils_events_error(char *msg, t_game *game);
+int				utils_events_close(t_game *game);
+int				utils_events_key(int keycode, t_game *game);
 
-int				map_checks_is_walled(t_game game);
-int				map_checks_is_solvable(t_game game);
-int				map_checks_validate_map(t_game game);
+// utils_map.c
+t_list			**utils_map_parse(int fd, t_list **lst);
+void			utils_map_cleanup(char **map, int lines);
+char			**utils_map_lst_to_array(t_list *lst, int lines);
+void			utils_map_flood_fill(char **map, int x, int y, t_game *game);
+
+// utils_xpm.c
+void			utils_xpm_generate_line_1(int fd, char *name);
+void			utils_xpm_generate_line_2(int fd, int width, int height);
+void			utils_xpm_generate_line_3(int fd, char *color);
+void			utils_xpm_generate_line_4(int fd, int width, int height);
+void			utils_xpm_generate_line_5(int fd);
+
+// utils.c
+char			*utils_strjoin_3(char *one, char *two, char *three);
+
+// xpm.c
+void			xpm_write_check(int fd, char *str, int shouldFree);
+void			xpm_single(int cols, int lines, char *color, char *name);
+void			xpm_all(t_game game);
 
 #endif // SO_LONG_H

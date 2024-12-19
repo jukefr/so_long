@@ -1,23 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   xpm.c                                     :+:      :+:    :+:   */
+/*   xpm.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:46:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 17:47:59 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "so_long.h"
 #include <fcntl.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
 
-void	xpm_generate_write_check(int fd, char *str, int shouldFree)
+void	xpm_write_check(int fd, char *str, int shouldFree)
 {
 	size_t	len;
 	int		write_ret;
@@ -29,7 +28,7 @@ void	xpm_generate_write_check(int fd, char *str, int shouldFree)
 	if (write_ret == -1)
 		handle_error("Failed to write .xpm file...", NULL);
 }
-void	xpm_generate_single(int cols, int lines, char *color, char *name)
+void	xpm_single(int cols, int lines, char *color, char *name)
 {
 	int		width;
 	int		height;
@@ -51,12 +50,12 @@ void	xpm_generate_single(int cols, int lines, char *color, char *name)
 	close(fd);
 }
 
-void	xpm_generate_all(t_game game)
+void	xpm_all(t_game game)
 {
-	xpm_generate_single(game.columns, game.lines, "#0C315B", "wall");
-	xpm_generate_single(game.columns, game.lines, "#C2CBD6", "collectible");
-	xpm_generate_single(game.columns, game.lines, "#C663C0", "exit");
-	xpm_generate_single(game.columns, game.lines, "#39A6C9", "exit-open");
-	xpm_generate_single(game.columns, game.lines, "#68A1DC", "player");
-	xpm_generate_single(game.columns, game.lines, "#5C67AB", "empty");
+	xpm_single(game.columns, game.lines, "#0C315B", "wall");
+	xpm_single(game.columns, game.lines, "#C2CBD6", "collectible");
+	xpm_single(game.columns, game.lines, "#C663C0", "exit");
+	xpm_single(game.columns, game.lines, "#39A6C9", "exit-open");
+	xpm_single(game.columns, game.lines, "#68A1DC", "player");
+	xpm_single(game.columns, game.lines, "#5C67AB", "empty");
 }

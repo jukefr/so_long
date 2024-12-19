@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 02:58:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:25:47 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 17:45:05 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-t_list	**parse_map_file(int fd, t_list **lst)
+t_list	**utils_map_parse(int fd, t_list **lst)
 {
 	char	*line;
 	t_list	*new;
@@ -44,7 +44,7 @@ t_list	**parse_map_file(int fd, t_list **lst)
 	return (lst);
 }
 
-void	free_map_array(char **map, int lines)
+void	utils_map_cleanup(char **map, int lines)
 {
 	int	i;
 
@@ -57,7 +57,7 @@ void	free_map_array(char **map, int lines)
 	free(map);
 }
 
-char	**lst_to_array(t_list *lst, int lines)
+char	**utils_map_lst_to_array(t_list *lst, int lines)
 {
 	char	**map;
 	t_list	*current;
@@ -73,7 +73,7 @@ char	**lst_to_array(t_list *lst, int lines)
 		map[i] = ft_strdup(current->content);
 		if (!map[i])
 		{
-			free_map_array(map, i);
+			utils_map_cleanup(map, i);
 			return (NULL);
 		}
 		current = current->next;
@@ -83,7 +83,7 @@ char	**lst_to_array(t_list *lst, int lines)
 	return (map);
 }
 
-void	flood_fill(char **map, int x, int y, t_game *game)
+void	utils_map_flood_fill(char **map, int x, int y, t_game *game)
 {
 	if (x < 0 || y < 0 || x >= game->columns || y >= game->lines)
 		return ;
@@ -94,8 +94,8 @@ void	flood_fill(char **map, int x, int y, t_game *game)
 	else if (map[y][x] == 'E')
 		game->exit_reachable = 1;
 	map[y][x] = 'F';
-	flood_fill(map, x + 1, y, game);
-	flood_fill(map, x - 1, y, game);
-	flood_fill(map, x, y + 1, game);
-	flood_fill(map, x, y - 1, game);
+	utils_map_flood_fill(map, x + 1, y, game);
+	utils_map_flood_fill(map, x - 1, y, game);
+	utils_map_flood_fill(map, x, y + 1, game);
+	utils_map_flood_fill(map, x, y - 1, game);
 }

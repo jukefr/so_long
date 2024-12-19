@@ -6,14 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 01:43:08 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:21:18 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 15:30:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 #include <stdlib.h>
 
-void	check_collision(t_game *game)
+void	checks_collision_walls(t_game *game)
 {
 	if (game->player.x < 0 || game->player.x >= game->columns
 		|| game->player.y < 0 || game->player.y >= game->lines)
@@ -37,20 +37,20 @@ void	check_collision(t_game *game)
 		game->player.moves++;
 }
 
-void	check_exit(t_game *game)
+void	checks_collision_exit(t_game *game)
 {
 	if (game->map[game->player.y][game->player.x] == 'E')
 	{
 		if (game->collectibles == 0)
 		{
 			ft_printf("Solved the map in [%i] moves.\n", game->player.moves);
-			cleanup(game);
+			utils_events(game);
 			exit(EXIT_SUCCESS);
 		}
 	}
 }
 
-void	check_collectible(t_game *game)
+void	checks_collision_collectible(t_game *game)
 {
 	if (game->map[game->player.y][game->player.x] == 'C')
 	{

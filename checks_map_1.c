@@ -6,13 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:22:39 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 17:35:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int	map_checks_is_5_characters(t_game game)
+int	checks_map_5_char(t_game game)
 {
 	int	i;
 	int	j;
@@ -36,7 +36,7 @@ int	map_checks_is_5_characters(t_game game)
 	return (1);
 }
 
-int	map_checks_is_exit(t_game game)
+int	checks_map_is_exit(t_game game)
 {
 	int	i;
 	int	j;
@@ -60,7 +60,7 @@ int	map_checks_is_exit(t_game game)
 	return (exit_count == 1);
 }
 
-int	map_checks_is_player(t_game game)
+int	checks_map_is_player(t_game game)
 {
 	int	i;
 	int	j;
@@ -84,7 +84,7 @@ int	map_checks_is_player(t_game game)
 	return (player_count == 1);
 }
 
-int	map_checks_is_collectibles(t_game game)
+int	checks_map_is_collectibles(t_game game)
 {
 	int	i;
 	int	j;
@@ -108,7 +108,7 @@ int	map_checks_is_collectibles(t_game game)
 	return (collectible_count >= 1);
 }
 
-int	map_checks_is_rectangle(t_game game)
+int	checks_map_is_rectangle(t_game game)
 {
 	int	i;
 	int	line_length;

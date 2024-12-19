@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:01:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:07:09 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include "minilibx/mlx.h"
 #include "so_long.h"
 #include <fcntl.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -41,30 +40,6 @@ void	init_player(t_game *game)
 		}
 		i++;
 	}
-}
-
-int	key_event(int keycode, t_game *game)
-{
-	game->player.x_prev = game->player.x;
-	game->player.y_prev = game->player.y;
-	if (keycode == 97 && game->player.x > 0)
-		game->player.x--;
-	else if (keycode == 100 && game->player.x < game->columns - 1)
-		game->player.x++;
-	else if (keycode == 119 && game->player.y > 0)
-		game->player.y--;
-	else if (keycode == 115 && game->player.y < game->lines - 1)
-		game->player.y++;
-	else if (keycode == 65307)
-		successful_close(game);
-	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
-	{
-		check_collision(game);
-		check_collectible(game);
-		check_exit(game);
-		draw(*game);
-	}
-	return (0);
 }
 
 void	textures_load(t_game *game)
@@ -155,7 +130,7 @@ int	main(int argc, char *argv[])
 	textures_load(&game);
 	draw(game);
 	mlx_hook(game.mlx_win, 17, 0L, &successful_close, &game);
-	mlx_key_hook(game.mlx_win, key_event, &game);
+	mlx_key_hook(game.mlx_win, utils_event_key, &game);
 	mlx_loop(game.mlx);
 	cleanup(&game);
 	return (EXIT_SUCCESS);

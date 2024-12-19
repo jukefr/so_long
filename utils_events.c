@@ -1,24 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_events.c                                      :+:      :+:    :+:   */
+/*   utils_events.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:37:23 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:42:33 by kjullien         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utils_events.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/11 03:37:25 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:24:34 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:07:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	utils_close_cleanup(t_game *game)
+void	utils_events_cleanup(t_game *game)
 {
 	if (!game)
 		return ;
@@ -55,20 +43,44 @@ void	utils_close_cleanup(t_game *game)
 		free_map_array(game->map, game->lines);
 }
 
-void	utils_close_handle_error(char *msg, t_game *game)
+void	utils_events_error(char *msg, t_game *game)
 {
 	char	*tmp;
 
 	tmp = ft_strjoin("Error\n", msg);
 	perror(tmp);
 	free(tmp);
-	utils_close_cleanup(game);
+	utils_events_cleanup(game);
 	exit(EXIT_FAILURE);
 }
 
-int	utils_close_successful(t_game *game)
+int	utils_events_close(t_game *game)
 {
-	utils_close_cleanup(game);
+	utils_events_cleanup(game);
 	exit(EXIT_SUCCESS);
+	return (0);
+}
+
+int	utils_events_key(int keycode, t_game *game)
+{
+	game->player.x_prev = game->player.x;
+	game->player.y_prev = game->player.y;
+	if (keycode == 97 && game->player.x > 0)
+		game->player.x--;
+	else if (keycode == 100 && game->player.x < game->columns - 1)
+		game->player.x++;
+	else if (keycode == 119 && game->player.y > 0)
+		game->player.y--;
+	else if (keycode == 115 && game->player.y < game->lines - 1)
+		game->player.y++;
+	else if (keycode == 65307)
+		successful_close(game);
+	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
+	{
+		checks_collision_walls(game);
+		checks_collision_collectible(game);
+		checks_collision_exit(game);
+		draw(*game);
+	}
 	return (0);
 }

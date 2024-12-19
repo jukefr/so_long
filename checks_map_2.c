@@ -6,14 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:23:11 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 15:31:35 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 #include <stdlib.h>
 
-int	map_checks_is_walled(t_game game)
+int	checks_map_is_walled(t_game game)
 {
 	int	i;
 	int	j;
@@ -41,7 +41,7 @@ int	map_checks_is_walled(t_game game)
 	return (1);
 }
 
-int	map_checks_is_solvable(t_game game)
+int	checks_map_is_solvable(t_game game)
 {
 	char	**map_copy;
 	t_game	temp_game;
@@ -69,19 +69,19 @@ int	map_checks_is_solvable(t_game game)
 	return (temp_game.collectibles == 0 && temp_game.exit_reachable);
 }
 
-int	map_checks_validate_map(t_game game)
+int	checks_map_all(t_game game)
 {
 	if (!map_checks_is_rectangle(game))
 		handle_error("Map is not rectangular...", &game);
-	if (!map_checks_is_5_characters(game))
+	if (!checks_map_1_5char(game))
 		handle_error("Map contains invalid characters...", &game);
-	if (!map_checks_is_exit(game))
+	if (!checks_map_1_is_exit(game))
 		handle_error("Map must have exactly one exit...", &game);
-	if (!map_checks_is_player(game))
+	if (!checks_map_1_is_player(game))
 		handle_error("Map must have exactly one player...", &game);
 	if (!map_checks_is_collectibles(game))
 		handle_error("Map must have at least one collectible...", &game);
-	if (!map_checks_is_walled(game))
+	if (!checks_map_is_walled(game))
 		handle_error("Map must be surrounded by walls...", &game);
 	return (1);
 }

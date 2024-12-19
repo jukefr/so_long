@@ -15,9 +15,9 @@ NAME 				:= so_long
 FLAGS 				:= -Wall -Wextra -Werror -g3
 LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext -lm
 
-SOURCES 			:= so_long.c utils.c xpm_generate.c xpm_generate_lines.c \
-	draw.c checks_collision.c map_utils.c map_checks1.c map_checks2.c utils2.c \
-	draw_utils.c
+SOURCES 			:= checks_collision.c checks_map_1.c checks_map_2.c draw.c \
+	so_long.c utils.c utils_close.c utils_draw.c utils_map.c \
+	utils_xpm_generate.c xpm_generate.c
 OBJECTS 			:= $(SOURCES:.c=.o)
 
 MLX_NAME			:= minilibx/libmlx.a
