@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/19 15:21:29 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/19 18:28:08 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,8 @@ FLAGS 				:= -Wall -Wextra -Werror -g3
 LIBS 				:= -lmd -lbsd -lXdmcp -lXau -lxcb -lX11 -lXext -lm
 
 SOURCES 			:= checks_collision.c checks_map_1.c checks_map_2.c draw.c \
-	so_long.c utils.c utils_close.c utils_draw.c utils_map.c \
-	utils_xpm_generate.c xpm_generate.c
+	so_long.c utils_draw.c utils_events.c utils_map_1.c utils_map_2.c \
+	utils_xpm.c utils.c xpm.c
 OBJECTS 			:= $(SOURCES:.c=.o)
 
 MLX_NAME			:= minilibx/libmlx.a
