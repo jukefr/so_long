@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/11 06:06:23 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 12:49:43 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,12 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+void	successful_close(t_game *game)
+{
+	cleanup(game);
+	exit(EXIT_SUCCESS);
+}
 
 void	init_player(t_game *game)
 {
@@ -56,10 +62,7 @@ int	key_event(int keycode, t_game *game)
 	else if (keycode == 115 && game->player.y < game->lines - 1)
 		game->player.y++;
 	else if (keycode == 65307)
-	{
-		cleanup(game);
-		exit(EXIT_SUCCESS);
-	}
+		successful_close(game);
 	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
 	{
 		check_collision(game);
@@ -164,6 +167,7 @@ int	main(int argc, char *argv[])
 	xpm_generate(game.columns, game.lines, "#5C67AB", "empty");
 	textures_load(&game);
 	draw(game);
+	mlx_hook(game.mlx_win, 17, 0L, &successful_close, &game);
 	mlx_key_hook(game.mlx_win, key_event, &game);
 	mlx_loop(game.mlx);
 	cleanup(&game);
