@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:52:22 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:47:36 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:26:24 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,14 @@ void	utils_xpm_generate_line_2(int fd, int width, int height)
 	xpm_write_check(fd, "\"", 0);
 	tmp = ft_itoa(width);
 	if (!tmp)
-		handle_error("Failed to parse width when writing .xpm file...", NULL);
+		utils_events_error("Failed to parse width when writing .xpm file...",
+			NULL);
 	xpm_write_check(fd, tmp, 1);
 	xpm_write_check(fd, " ", 0);
 	tmp = ft_itoa(height);
 	if (!tmp)
-		handle_error("Failed to parse height when writing .xpm file...", NULL);
+		utils_events_error("Failed to parse height when writing .xpm file...",
+			NULL);
 	xpm_write_check(fd, tmp, 1);
 	xpm_write_check(fd, " 1 1 \",\n", 0);
 }

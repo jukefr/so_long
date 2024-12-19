@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:37:23 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:07:30 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:24:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	utils_events_cleanup(t_game *game)
 		free(game->mlx);
 	}
 	if (game->map)
-		free_map_array(game->map, game->lines);
+		utils_map_cleanup(game->map, game->lines);
 }
 
 void	utils_events_error(char *msg, t_game *game)
@@ -74,7 +74,7 @@ int	utils_events_key(int keycode, t_game *game)
 	else if (keycode == 115 && game->player.y < game->lines - 1)
 		game->player.y++;
 	else if (keycode == 65307)
-		successful_close(game);
+		utils_events_close(game);
 	if (keycode == 97 || keycode == 100 || keycode == 119 || keycode == 115)
 	{
 		checks_collision_walls(game);

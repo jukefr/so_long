@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:31:35 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:20:37 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,30 +58,30 @@ int	checks_map_is_solvable(t_game game)
 		map_copy[i] = ft_strdup(game.map[i]);
 		if (!map_copy[i])
 		{
-			free_map_array(map_copy, i);
+			utils_map_cleanup(map_copy, i);
 			return (0);
 		}
 		i++;
 	}
 	temp_game.map = map_copy;
-	flood_fill(map_copy, game.player.x, game.player.y, &temp_game);
-	free_map_array(map_copy, game.lines);
+	utils_map_flood_fill(map_copy, game.player.x, game.player.y, &temp_game);
+	utils_map_cleanup(map_copy, game.lines);
 	return (temp_game.collectibles == 0 && temp_game.exit_reachable);
 }
 
 int	checks_map_all(t_game game)
 {
-	if (!map_checks_is_rectangle(game))
-		handle_error("Map is not rectangular...", &game);
-	if (!checks_map_1_5char(game))
-		handle_error("Map contains invalid characters...", &game);
-	if (!checks_map_1_is_exit(game))
-		handle_error("Map must have exactly one exit...", &game);
-	if (!checks_map_1_is_player(game))
-		handle_error("Map must have exactly one player...", &game);
-	if (!map_checks_is_collectibles(game))
-		handle_error("Map must have at least one collectible...", &game);
+	if (!checks_map_is_rectangle(game))
+		utils_events_error("Map is not rectangular...", &game);
+	if (!checks_map_5_char(game))
+		utils_events_error("Map contains invalid characters...", &game);
+	if (!checks_map_is_exit(game))
+		utils_events_error("Map must have exactly one exit...", &game);
+	if (!checks_map_is_player(game))
+		utils_events_error("Map must have exactly one player...", &game);
+	if (!checks_map_is_collectibles(game))
+		utils_events_error("Map must have at least one collectible...", &game);
 	if (!checks_map_is_walled(game))
-		handle_error("Map must be surrounded by walls...", &game);
+		utils_events_error("Map must be surrounded by walls...", &game);
 	return (1);
 }

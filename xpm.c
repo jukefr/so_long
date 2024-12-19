@@ -6,11 +6,12 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:11:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:26:08 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
+#include "minilibx/mlx.h"
 #include "so_long.h"
 #include <fcntl.h>
 #include <stdlib.h>
@@ -26,8 +27,9 @@ void	xpm_write_check(int fd, char *str, int shouldFree)
 	if (shouldFree)
 		free(str);
 	if (write_ret == -1)
-		handle_error("Failed to write .xpm file...", NULL);
+		utils_events_error("Failed to write .xpm file...", NULL);
 }
+
 void	xpm_single(int cols, int lines, char *color, char *name)
 {
 	int		width;
@@ -37,11 +39,11 @@ void	xpm_single(int cols, int lines, char *color, char *name)
 
 	width = WINDOW_WIDTH / cols;
 	height = WINDOW_HEIGHT / lines;
-	filename = ft_strjoin3("textures/", name, ".xpm");
+	filename = utils_strjoin_3("textures/", name, ".xpm");
 	fd = open(filename, O_RDWR);
 	free(filename);
 	if (fd == -1)
-		handle_error("Failed to open .xpm file...", NULL);
+		utils_events_error("Failed to open .xpm file...", NULL);
 	utils_xpm_generate_line_1(fd, name);
 	utils_xpm_generate_line_2(fd, width, height);
 	utils_xpm_generate_line_3(fd, color);
