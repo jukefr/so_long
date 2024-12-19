@@ -1,26 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_xpm_generate.c                               :+:      :+:    :+:   */
+/*   utils_xpm.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:52:22 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:23:30 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 17:23:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "so_long.h"
 
-void	xpm_write_line1(int fd, char *name)
+void	utils_xpm_generate_line_1(int fd, char *name)
 {
 	xpm_write_check(fd, "static char *", 0);
 	xpm_write_check(fd, name, 0);
 	xpm_write_check(fd, "[] = {\n", 0);
 }
 
-void	xpm_write_line2(int fd, int width, int height)
+void	utils_xpm_generate_line_2(int fd, int width, int height)
 {
 	char	*tmp;
 
@@ -37,14 +37,14 @@ void	xpm_write_line2(int fd, int width, int height)
 	xpm_write_check(fd, " 1 1 \",\n", 0);
 }
 
-void	xpm_write_line3(int fd, char *color)
+void	utils_xpm_generate_line_3(int fd, char *color)
 {
 	xpm_write_check(fd, "\"  c ", 0);
 	xpm_write_check(fd, color, 0);
 	xpm_write_check(fd, "\",\n", 0);
 }
 
-void	xpm_write_line4(int fd, int width, int height)
+void	utils_xpm_generate_line_4(int fd, int width, int height)
 {
 	int	i;
 	int	j;
@@ -67,7 +67,7 @@ void	xpm_write_line4(int fd, int width, int height)
 	}
 }
 
-void	xpm_write_line5(int fd)
+void	utils_xpm_generate_line_5(int fd)
 {
 	xpm_write_check(fd, "};", 0);
 }

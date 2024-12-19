@@ -1,7 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils_close.c                                      :+:      :+:    :+:   */
+/*   utils_events.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/11 03:37:23 by kjullien          #+#    #+#             */
+/*   Updated: 2024/12/19 17:42:33 by kjullien         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils_events.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -16,7 +28,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	cleanup(t_game *game)
+void	utils_close_cleanup(t_game *game)
 {
 	if (!game)
 		return ;
@@ -43,20 +55,20 @@ void	cleanup(t_game *game)
 		free_map_array(game->map, game->lines);
 }
 
-void	handle_error(char *msg, t_game *game)
+void	utils_close_handle_error(char *msg, t_game *game)
 {
 	char	*tmp;
 
 	tmp = ft_strjoin("Error\n", msg);
 	perror(tmp);
 	free(tmp);
-	cleanup(game);
+	utils_close_cleanup(game);
 	exit(EXIT_FAILURE);
 }
 
-int	successful_close(t_game *game)
+int	utils_close_successful(t_game *game)
 {
-	cleanup(game);
+	utils_close_cleanup(game);
 	exit(EXIT_SUCCESS);
 	return (0);
 }
