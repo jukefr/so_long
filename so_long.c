@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:07:09 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:14:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,77 +16,6 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
-
-void	init_player(t_game *game)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < game->lines)
-	{
-		j = 0;
-		while (j < game->columns)
-		{
-			if (game->map[i][j] == 'P')
-			{
-				game->player.x = j;
-				game->player.y = i;
-				game->player.x_prev = j;
-				game->player.y_prev = i;
-				game->player.moves = 0;
-			}
-			j++;
-		}
-		i++;
-	}
-}
-
-void	textures_load(t_game *game)
-{
-	game->textures.wall.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/wall.xpm", &game->textures.wall.width,
-			&game->textures.wall.height);
-	game->textures.collectible.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/collectible.xpm", &game->textures.collectible.width,
-			&game->textures.collectible.height);
-	game->textures.exit.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/exit.xpm", &game->textures.exit.width,
-			&game->textures.exit.height);
-	game->textures.exit_open.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/exit-open.xpm", &game->textures.exit_open.width,
-			&game->textures.exit_open.height);
-	game->textures.player.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/player.xpm", &game->textures.player.width,
-			&game->textures.player.height);
-	game->textures.empty.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/empty.xpm", &game->textures.empty.width,
-			&game->textures.empty.height);
-}
-
-int	count_collectibles(t_game game)
-{
-	int	i;
-	int	j;
-	int	count;
-
-	i = 0;
-	count = 0;
-	while (i < game.lines)
-	{
-		j = 0;
-		while (j < game.columns)
-		{
-			if (game.map[i][j] == 'C')
-			{
-				count++;
-			}
-			j++;
-		}
-		i++;
-	}
-	return (count);
-}
 
 int	main(int argc, char *argv[])
 {
@@ -115,19 +44,19 @@ int	main(int argc, char *argv[])
 	ft_lstclear(&temp_lst, free);
 	if (!game.map)
 		handle_error("Failed to convert map to array...", &game);
-	game.collectibles = count_collectibles(game);
+	game.collectibles = utils_map_count_collectibles(game);
 	if (!map_checks_validate_map(game))
 	{
 		cleanup(&game);
 		return (EXIT_FAILURE);
 	}
-	init_player(&game);
+	utils_map_init_player(&game);
 	if (!map_checks_is_solvable(game))
 		handle_error("Map must be solvable...", &game);
 	game.mlx_win = mlx_new_window(game.mlx, WINDOW_WIDTH / game.columns
 			* game.columns, WINDOW_HEIGHT / game.lines * game.lines, "so_long");
 	xpm_generate_all(game);
-	textures_load(&game);
+	xpm_load(&game);
 	draw(game);
 	mlx_hook(game.mlx_win, 17, 0L, &successful_close, &game);
 	mlx_key_hook(game.mlx_win, utils_event_key, &game);

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 19:05:31 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:07:24 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:15:27 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,13 +81,6 @@ int				checks_map_all(t_game game);
 // draw.c
 void			draw(t_game game);
 
-// so_long.c
-// TODO: cleanup
-void			init_player(t_game *game);
-int				key_event(int keycode, t_game *game);
-void			textures_load(t_game *game);
-int				count_collectibles(t_game game);
-
 // utils_draw.c
 void			utils_draw_fill_empty(t_game game);
 void			utils_draw_exit(t_game game, int i, int j);
@@ -101,11 +94,15 @@ void			utils_events_error(char *msg, t_game *game);
 int				utils_events_close(t_game *game);
 int				utils_events_key(int keycode, t_game *game);
 
-// utils_map.c
+// utils_map_1.c
 t_list			**utils_map_parse(int fd, t_list **lst);
 void			utils_map_cleanup(char **map, int lines);
 char			**utils_map_lst_to_array(t_list *lst, int lines);
 void			utils_map_flood_fill(char **map, int x, int y, t_game *game);
+
+// utils_map_2.c
+void			utils_map_init_player(t_game *game);
+int				utils_map_count_collectibles(t_game game);
 
 // utils_xpm.c
 void			utils_xpm_generate_line_1(int fd, char *name);
@@ -121,5 +118,6 @@ char			*utils_strjoin_3(char *one, char *two, char *three);
 void			xpm_write_check(int fd, char *str, int shouldFree);
 void			xpm_single(int cols, int lines, char *color, char *name);
 void			xpm_all(t_game game);
+void			xpm_load(t_game *game);
 
 #endif // SO_LONG_H

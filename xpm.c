@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:47:59 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:11:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,26 @@ void	xpm_all(t_game game)
 	xpm_single(game.columns, game.lines, "#39A6C9", "exit-open");
 	xpm_single(game.columns, game.lines, "#68A1DC", "player");
 	xpm_single(game.columns, game.lines, "#5C67AB", "empty");
+}
+
+void	xpm_load(t_game *game)
+{
+	game->textures.wall.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/wall.xpm", &game->textures.wall.width,
+			&game->textures.wall.height);
+	game->textures.collectible.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/collectible.xpm", &game->textures.collectible.width,
+			&game->textures.collectible.height);
+	game->textures.exit.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/exit.xpm", &game->textures.exit.width,
+			&game->textures.exit.height);
+	game->textures.exit_open.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/exit-open.xpm", &game->textures.exit_open.width,
+			&game->textures.exit_open.height);
+	game->textures.player.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/player.xpm", &game->textures.player.width,
+			&game->textures.player.height);
+	game->textures.empty.image = mlx_xpm_file_to_image(game->mlx,
+			"textures/empty.xpm", &game->textures.empty.width,
+			&game->textures.empty.height);
 }

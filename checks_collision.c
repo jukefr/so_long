@@ -6,12 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 01:43:08 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 15:30:45 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/19 18:17:40 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
-#include <stdlib.h>
 
 void	checks_collision_walls(t_game *game)
 {
@@ -44,8 +43,7 @@ void	checks_collision_exit(t_game *game)
 		if (game->collectibles == 0)
 		{
 			ft_printf("Solved the map in [%i] moves.\n", game->player.moves);
-			utils_events(game);
-			exit(EXIT_SUCCESS);
+			utils_events_close(game);
 		}
 	}
 }
