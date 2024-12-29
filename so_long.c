@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/29 11:20:06 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 12:00:57 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ int	main(int argc, char *argv[])
 	free(end_arg);
 	map_fd = 0;
 	utils_init_checks(map_fd, argv[1], &game);
-	game.mlx_win = mlx_new_window(game.mlx, 16 * game.columns, 16 * game.lines, "so_long");
-	// xpm_all(game); TODO: remove
+	game.mlx_win = mlx_new_window(game.mlx, 16 * game.columns, 16 * game.lines,
+			"so_long");
 	xpm_load(&game);
 	draw(game);
 	mlx_hook(game.mlx_win, 17, 0L, &utils_events_close, &game);
