@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 18:20:37 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 11:18:05 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,16 +72,16 @@ int	checks_map_is_solvable(t_game game)
 int	checks_map_all(t_game game)
 {
 	if (!checks_map_is_rectangle(game))
-		utils_events_error("Map is not rectangular...", &game);
+		utils_events_error("Map is not rectangular", &game);
 	if (!checks_map_5_char(game))
-		utils_events_error("Map contains invalid characters...", &game);
+		utils_events_error("Map contains invalid characters", &game);
 	if (!checks_map_is_exit(game))
-		utils_events_error("Map must have exactly one exit...", &game);
+		utils_events_error("Map must have exactly one exit", &game);
 	if (!checks_map_is_player(game))
-		utils_events_error("Map must have exactly one player...", &game);
+		utils_events_error("Map must have exactly one player", &game);
 	if (!checks_map_is_collectibles(game))
-		utils_events_error("Map must have at least one collectible...", &game);
+		utils_events_error("Map must have at least one collectible", &game);
 	if (!checks_map_is_walled(game))
-		utils_events_error("Map must be surrounded by walls...", &game);
+		utils_events_error("Map must be surrounded by walls", &game);
 	return (1);
 }
