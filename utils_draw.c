@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/29 11:44:19 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 11:55:41 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,5 +92,6 @@ void	utils_draw_text(t_game game)
 
 	moves = ft_itoa(game.player.moves);
 	mlx_string_put(game.mlx, game.mlx_win, 10, 10, 0x000000, moves);
+	ft_printf("Moves: %s\n", moves);
 	free(moves);
 }
