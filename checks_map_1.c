@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 03:22:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:35:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 08:01:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,8 +110,8 @@ int	checks_map_is_collectibles(t_game game)
 
 int	checks_map_is_rectangle(t_game game)
 {
-	int	i;
-	int	line_length;
+	int		i;
+	size_t	line_length;
 
 	if (!game.map || !game.map[0])
 		return (0);
