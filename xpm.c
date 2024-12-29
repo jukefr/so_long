@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 22:59:33 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/29 11:21:03 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 11:40:17 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,9 +77,9 @@ void	xpm_load(t_game *game)
 			"textures/exit2.xpm", &game->textures.exit_open.width,
 			&game->textures.exit_open.height);
 	game->textures.player.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/player.xpm", &game->textures.player.width,
+			"textures/player1.xpm", &game->textures.player.width,
 			&game->textures.player.height);
 	game->textures.empty.image = mlx_xpm_file_to_image(game->mlx,
-			"textures/grass5.xpm", &game->textures.empty.width,
+			"textures/grass1.xpm", &game->textures.empty.width,
 			&game->textures.empty.height);
 }

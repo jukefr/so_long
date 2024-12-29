@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/11 00:42:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/19 17:43:50 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 11:44:19 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,24 +89,8 @@ void	utils_draw_player(t_game game)
 void	utils_draw_text(t_game game)
 {
 	char	*moves;
-	char	*tmp;
 
 	moves = ft_itoa(game.player.moves);
-	tmp = ft_strjoin("Moves: ", moves);
+	mlx_string_put(game.mlx, game.mlx_win, 10, 10, 0x000000, moves);
 	free(moves);
-	mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 10, 0xFFFFFFFF,
-		tmp);
-	free(tmp);
-	moves = ft_itoa(game.collectibles);
-	tmp = ft_strjoin("Collectibles: ", moves);
-	free(moves);
-	mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 25, 0xFFFFFFFF,
-		tmp);
-	free(tmp);
-	if (game.collectibles == 0)
-		mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 40,
-			0xFFFFFFFF, "Exit: Open");
-	else
-		mlx_string_put(game.mlx, game.mlx_win, 10, WINDOW_HEIGHT - 40,
-			0xFFFFFFFF, "Exit: Closed");
 }

@@ -1,7 +1,7 @@
 /* XPM */
 static char * fruit1_xpm[] = {
 "16 16 12 1",
-" 	c None",
+" 	c #C0D470",
 ".	c #F3F4E7",
 "+	c #78A158",
 "@	c #67835C",
