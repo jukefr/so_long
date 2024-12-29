@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/19 15:01:14 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/29 11:18:23 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 16:01:10 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,46 @@ void	utils_init_checks(int map_fd, char *str, t_game *game)
 	utils_map_init_player(game);
 	if (!checks_map_is_solvable(*game))
 		utils_events_error("Map must be solvable", game);
+}
+
+void	utils_init_textures(t_game *game)
+{
+	game->textures.wall.image = NULL;
+	game->textures.wall.width = 0;
+	game->textures.wall.height = 0;
+	game->textures.collectible.image = NULL;
+	game->textures.collectible.width = 0;
+	game->textures.collectible.height = 0;
+	game->textures.exit.image = NULL;
+	game->textures.exit.width = 0;
+	game->textures.exit.height = 0;
+	game->textures.exit_open.image = NULL;
+	game->textures.player.image = NULL;
+	game->textures.player.width = 0;
+	game->textures.player.height = 0;
+	game->textures.empty.image = NULL;
+	game->textures.empty.width = 0;
+	game->textures.empty.height = 0;
+}
+
+void	utils_init_player(t_game *game)
+{
+	game->player.x = 0;
+	game->player.y = 0;
+	game->player.x_prev = 0;
+	game->player.y_prev = 0;
+	game->player.moves = 0;
+}
+
+void	utils_init_game(t_game *game)
+{
+	game->mlx = NULL;
+	game->mlx_win = NULL;
+	game->lines = 0;
+	game->columns = 0;
+	game->collectibles = 0;
+	game->exit_reachable = 0;
+	game->map = NULL;
+	utils_init_textures(game);
+	utils_init_player(game);
 }

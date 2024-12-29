@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 18:52:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/29 12:00:57 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/29 16:03:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	main(int argc, char *argv[])
 	int		map_fd;
 	char	*end_arg;
 
+	utils_init_game(&game);
 	game.mlx = mlx_init();
 	if (argc != 2)
 		utils_events_error("Usage: ./so_long <.ber_map_path>", NULL);
