@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 19:03:01 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/19 18:28:08 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/29 07:31:14 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -72,7 +72,7 @@ libft/%.o: libft/%.c libft/libft.h
 $(NAME): $(OBJECTS) $(MLX_NAME) $(LIBFT_NAME)
 	cc $(FLAGS) $^ $(LIBS) -o $(NAME)
 
-%.o: %.c main.h
+%.o: %.c so_long.h
 	cc $(FLAGS) -c $< -o $@
 
 clean:
