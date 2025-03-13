@@ -35,7 +35,7 @@ void	utils_init_checks(int map_fd, char *str, t_game *game)
 	if (map_fd == -1)
 		utils_events_error("Cannot read map file", NULL);
 	temp_lst = NULL;
-	if (!utils_map_parse(map_fd, &temp_lst))
+	if (!utils_map_parse(map_fd, &temp_lst) || !temp_lst)
 		utils_events_error("Failed to parse map file", NULL);
 	game->lines = ft_lstsize(temp_lst);
 	game->columns = ft_strlen(temp_lst->content);
